@@ -131,42 +131,26 @@
 
     <section class="page" id="page-stocks">
       <div class="page-heading"><div><h2>Aktiescanner</h2><p>Utforska aktier med TradingViews inbäddade screener.</p></div><a class="link-btn" href="https://www.tradingview.com/markets/stocks/" target="_blank" rel="noopener">Öppna full screener ↗</a></div>
-   <div class="card">
+
+<div class="card">
   <div class="card-head">
     <div>
       <div class="card-title">Heroinvestment Stock Scanner</div>
-      <div class="card-sub">Sök och filtrera aktier från olika marknader.</div>
+      <div class="card-sub">
+        Global aktiescreener – USA, Europa och Norden
+      </div>
     </div>
-    <span class="tag">MARKET SCANNER</span>
+    <span class="tag">TRADINGVIEW DATA</span>
   </div>
 
-  <div class="scanner-controls">
-    <input id="scanner-search" class="field"
-      type="text" placeholder="Sök bolag eller aktiesymbol...">
+  <div id="stock-screener" style="height:650px;width:100%;"></div>
 
-    <select id="scanner-country" class="field">
-      <option value="ALL">Alla marknader</option>
-      <option value="SE">Sverige</option>
-      <option value="NO">Norge</option>
-      <option value="DK">Danmark</option>
-      <option value="FI">Finland</option>
-      <option value="EU">Övriga Europa</option>
-      <option value="US">USA</option>
-    </select>
-
-    <select id="scanner-sort" class="field">
-      <option value="name">Namn</option>
-      <option value="change">Förändring</option>
-      <option value="price">Pris</option>
-    </select>
-  </div>
-
-  <div id="scanner-status" class="widget-note">
-    Skannern väntar på marknadsdata.
-  </div>
-
-  <div id="scanner-results"></div>
+  <p class="widget-note">
+    Marknadsdata och tillgängliga filter tillhandahålls av TradingView.
+    Kurser kan vara fördröjda.
+  </p>
 </div>
+
     </section>
 
     <section class="page" id="page-funds">
