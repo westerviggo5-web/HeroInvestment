@@ -36,12 +36,27 @@
     <div class="side-bottom"><strong>Utbildande analysverktyg</strong><p>Heroinvestment hjälper dig att utforska marknader och förstå indikatorer. Inga köp- eller säljorder utförs här.</p></div>
   </aside>
 
-  <main class="main">
-    <header class="topbar">
-      <div style="display:flex;align-items:center;gap:11px"><button class="hamb" id="hamb" aria-label="Öppna meny">☰</button><div><div class="eyebrow">GLOBAL FINANCIAL PLATFORM</div><h1 id="page-title">Marknadsöversikt</h1></div></div>
-      <div class="top-actions"><span class="market-pill"><i></i>MARKET DATA</span><span class="date-pill" id="today"></span></div>
-    </header>
+ <main class="main">
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:11px">
+      <button class="hamb" id="hamb" aria-label="Öppna meny">☰</button>
+      <div>
+        <div class="eyebrow">GLOBAL FINANCIAL PLATFORM</div>
+        <h1 id="page-title">Marknadsöversikt</h1>
+      </div>
+    </div>
 
+    <div class="top-actions">
+      <select id="market-select" class="field" aria-label="Välj marknad" style="width:auto">
+        <option value="global">Global marknad</option>
+        <option value="europe">Europa</option>
+        <option value="nordics">Skandinavien & Norden</option>
+        <option value="usa">USA</option>
+      </select>
+
+      <span class="date-pill" id="today"></span>
+    </div>
+  </header>
     <section class="page active" id="page-dashboard">
       <div class="page-heading"><div><h2>Välkommen till Heroinvestment</h2><p>En samlad vy för global marknadsbevakning och teknisk analys.</p></div><button class="primary-btn" data-go="technical">Öppna analys ↗</button></div>
       <div class="grid stats">
@@ -114,6 +129,50 @@
   $('#today').textContent=new Intl.DateTimeFormat('sv-SE',{dateStyle:'medium'}).format(new Date());
   $('#year').textContent=new Date().getFullYear();
   let currentSymbol='NASDAQ:AAPL';
+  let currentMarket = 'global';
+
+const marketSettings = {
+  global: {
+    label: 'Global marknad',
+    tradingViewMarket: 'america',
+    defaultSymbol: 'NASDAQ:AAPL'
+  },
+  europe: {
+    label: 'Europa',
+    tradingViewMarket: 'europe',
+    defaultSymbol: 'XETR:SAP'
+  },
+  nordics: {
+    label: 'Skandinavien & Norden',
+    tradingViewMarket: 'europe',
+    defaultSymbol: 'OMXSTO:VOLV_B'
+  },
+  usa: {
+    label: 'USA',
+    tradingViewMarket: 'america',
+    defaultSymbol: 'NASDAQ:AAPL'
+  }
+};
+
+$('#market-select').addEventListener('change', function() {
+  currentMarket = this.value;
+
+  currentSymbol = marketSettings[currentMarket].defaultSymbol;
+
+  $('#symbol-input').value = currentSymbol;
+
+  if ($('#page-technical').classList.contains('active')) {
+    loadChart(currentSymbol);
+  }
+
+  if ($('#page-stocks').classList.contains('active')) {
+    loadScreener();
+  }
+
+  if ($('#page-funds').classList.contains('active')) {
+    loadEtfHeatmap();
+  }
+});
   const safeSymbol=s=>/^[A-Z0-9._:-]{1,40}$/.test(s.trim().toUpperCase());
   function go(page){
     if(!pageNames[page])return;
@@ -152,7 +211,19 @@
   widget('dashboard-chart','advanced-chart',chartConfig('NASDAQ:AAPL'));
   function loadMarketHeatmap(){if($('#market-heatmap').dataset.loaded)return;$('#market-heatmap').dataset.loaded='1';widget('market-heatmap','stock-heatmap',{exchanges:[],dataSource:'SPX500',grouping:'sector',blockSize:'market_cap_basic',blockColor:'change',locale:'sv_SE',symbolUrl:'',colorTheme:'dark',hasTopBar:true,isTransparent:true,width:'100%',height:'100%'});}
   function loadEtfHeatmap(){if($('#etf-heatmap').dataset.loaded)return;$('#etf-heatmap').dataset.loaded='1';widget('etf-heatmap','etf-heatmap',{dataSource:'AllUS',blockSize:'aum',blockColor:'change',locale:'sv_SE',symbolUrl:'',colorTheme:'dark',hasTopBar:true,isTransparent:true,width:'100%',height:'100%'});}
-  function loadScreener(){if($('#stock-screener').dataset.loaded)return;$('#stock-screener').dataset.loaded='1';widget('stock-screener','screener',{width:'100%',height:'100%',defaultColumn:'overview',defaultScreen:'most_capitalized',market:'america',showToolbar:true, colorTheme:'dark',locale:'sv_SE',isTransparent:true});}
+function loadScreener(){
+  widget('stock-screener','screener',{
+    width:'100%',
+    height:'100%',
+    defaultColumn:'overview',
+    defaultScreen:'most_capitalized',
+    market:marketSettings[currentMarket].tradingViewMarket,
+    showToolbar:true,
+    colorTheme:'dark',
+    locale:'sv_SE',
+    isTransparent:true
+  });
+}
   function loadOverview(symbol){if(!safeSymbol(symbol))return;$('#research-title').textContent=symbol;widget('company-overview','symbol-overview',{symbols:[[symbol]],chartOnly:false,width:'100%',height:'100%',locale:'sv_SE',colorTheme:'dark',isTransparent:true,showVolume:true,showMA:true,hideDateRanges:false});}
   $('#research-load').addEventListener('click',()=>loadOverview($('#research-input').value.trim().toUpperCase()));
   $('#research-input').addEventListener('keydown',e=>{if(e.key==='Enter')loadOverview(e.target.value.trim().toUpperCase())});
