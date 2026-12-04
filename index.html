@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111e">
+  <meta name="description" content="Heroinvestment – utbildande plattform för global marknadsöversikt och teknisk analys.">
+  <title>Heroinvestment | Global Market Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#07111e;--sidebar:#091522;--panel:#0d1b2b;--panel2:#102238;--line:#1d344b;--text:#eaf2fa;--muted:#91a5ba;--green:#38d99b;--green2:#1bb77c;--red:#f47782;--gold:#e8c66a;--blue:#6aa9ff;--radius:16px;--shadow:0 18px 50px #0005}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -20%,#12304a 0,transparent 42%),var(--bg);color:var(--text);font-family:'DM Sans',Arial,sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}.sidebar{background:#081522eF;border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:26px;position:sticky;top:0;height:100vh;overflow:auto;z-index:5}.brand{display:flex;align-items:center;gap:11px;padding:2px 8px}.brand-mark{width:37px;height:37px;border-radius:12px;background:linear-gradient(145deg,#45e4a6,#16845d);display:grid;place-items:center;color:#04160f;font-family:'Space Grotesk';font-weight:800;font-size:20px;box-shadow:0 8px 25px #25c98b33}.brand-name{font-family:'Space Grotesk';font-size:16px;font-weight:700;letter-spacing:.5px}.brand-name span{color:var(--green)}.brand-sub{font-size:9px;color:var(--muted);letter-spacing:1.6px;margin-top:3px}.nav-label{font-size:10px;font-weight:700;letter-spacing:1.6px;color:#627b94;padding:0 11px;margin:2px 0 8px}.nav{display:grid;gap:5px}.nav button{display:flex;align-items:center;gap:12px;border:1px solid transparent;background:transparent;color:#9eb0c3;padding:11px 12px;border-radius:10px;text-align:left;font-size:13px;font-weight:600;transition:.18s}.nav button:hover{background:#102238;color:#fff}.nav button.active{background:#123128;border-color:#1d624b;color:#eafff5}.nav .ico{width:19px;text-align:center;font-size:16px}.side-bottom{margin-top:auto;border:1px solid var(--line);background:#0d1b2b;border-radius:13px;padding:13px}.side-bottom strong{font-size:12px}.side-bottom p{font-size:11px;line-height:1.5;color:var(--muted);margin:7px 0 0}.main{min-width:0;padding:24px clamp(16px,3vw,38px) 50px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}.eyebrow{font-size:10px;letter-spacing:1.8px;color:var(--green);font-weight:800}.topbar h1{font:700 clamp(23px,3vw,31px)/1.15 'Space Grotesk';margin:7px 0 0}.top-actions{display:flex;align-items:center;gap:9px}.market-pill,.date-pill{border:1px solid var(--line);background:#0c1a29;border-radius:999px;padding:9px 12px;font-size:11px;color:var(--muted)}.market-pill i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px;box-shadow:0 0 10px var(--green)}.page{display:none;animation:fade .2s ease}.page.active{display:block}@keyframes fade{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}.page-heading{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:2px 0 19px}.page-heading h2{font:700 22px 'Space Grotesk';margin:0}.page-heading p{margin:6px 0 0;color:var(--muted);font-size:12px}.grid{display:grid;gap:15px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0}.card{background:linear-gradient(145deg,#102137,#0b1928);border:1px solid var(--line);border-radius:var(--radius);padding:17px;box-shadow:var(--shadow);min-width:0}.stat-label{color:var(--muted);font-size:11px}.stat-value{font:700 23px 'Space Grotesk';margin:9px 0 5px}.stat-foot{font-size:10px;color:#8298ad}.green{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}.blue{color:var(--blue)}.two-col{grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr)}.three-col{grid-template-columns:repeat(3,minmax(0,1fr))}.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}.card-title{font:600 14px 'Space Grotesk'}.card-sub{font-size:10px;color:var(--muted);margin-top:4px}.link-btn,.ghost-btn,.primary-btn,.tab-btn{border:1px solid var(--line);background:#102238;color:#c9d8e6;border-radius:9px;padding:9px 12px;font-size:11px;font-weight:700}.primary-btn{background:var(--green);color:#062016;border-color:var(--green)}.primary-btn:hover{background:#62e8b3}.ghost-btn:hover,.link-btn:hover,.tab-btn:hover{border-color:#3b6785;color:#fff}.field{width:100%;border:1px solid #27425d;background:#081624;color:var(--text);border-radius:9px;padding:11px 12px;outline:none;min-width:0}.field:focus{border-color:var(--green);box-shadow:0 0 0 3px #38d99b18}.searchbar{display:flex;gap:8px;min-width:0}.chart-wrap{height:470px;min-width:0}.widget{width:100%;height:100%;min-height:300px}.widget iframe{max-width:100%}.symbol-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.symbol-chip{border:1px solid var(--line);background:#0b1928;color:#dce8f4;border-radius:9px;padding:9px 11px;font-size:12px;font-weight:700}.symbol-chip:hover{border-color:var(--green)}.watchlist{display:grid;gap:8px}.watch-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border:1px solid #1c3045;border-radius:10px;background:#0a1725}.watch-row strong{font-size:12px}.watch-row small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.remove{background:none;border:0;color:#7790a8;font-size:17px}.remove:hover{color:var(--red)}.empty{color:var(--muted);font-size:12px;padding:12px 0}.notice{border:1px solid #31516b;background:#0d2133;border-radius:12px;padding:13px 15px;color:#b8cadd;font-size:11px;line-height:1.6}.notice strong{color:#eaf5ff}.notice.warn{border-color:#65542b;background:#211e15}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:11px;min-width:450px}th{text-align:left;color:#8097ad;font-weight:600;padding:11px 9px;border-bottom:1px solid var(--line)}td{padding:12px 9px;border-bottom:1px solid #1a2c3e;color:#d5e0eb}tr:last-child td{border-bottom:0}.tag{display:inline-block;border:1px solid #285b49;background:#102e25;color:var(--green);padding:4px 7px;border-radius:6px;font-size:9px;font-weight:700}.tag.neutral{border-color:#31465a;background:#132335;color:#a8bed2}.tag.gold{border-color:#66562c;background:#292416;color:var(--gold)}.ai-box{display:flex;flex-direction:column;min-height:430px}.chat-log{flex:1;display:grid;align-content:start;gap:12px;max-height:430px;overflow:auto;padding:5px 2px 15px}.bubble{max-width:90%;padding:12px 14px;border-radius:13px;font-size:12px;line-height:1.65;white-space:pre-wrap}.bubble.bot{background:#11263a;border:1px solid #23425d;color:#d8e6f2}.bubble.user{justify-self:end;background:#12372c;border:1px solid #23664d;color:#e4fff3}.chat-compose{display:flex;gap:8px;margin-top:12px}.chat-compose textarea{resize:vertical;min-height:46px;max-height:130px}.portfolio-form{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;margin-bottom:14px}.footer{margin-top:30px;border-top:1px solid var(--line);padding-top:17px;color:#71869b;font-size:10px;line-height:1.7}.mobile-brand{display:none}.hamb{display:none;background:#102238;border:1px solid var(--line);color:white;border-radius:9px;padding:8px 10px}.widget-note{font-size:10px;color:#7e93a8;margin-top:8px}.kpi{font:700 17px 'Space Grotesk'}.feature-list{display:grid;gap:9px}.feature{display:flex;gap:10px;align-items:start;font-size:11px;color:#a9bbcc;line-height:1.5}.feature b{color:#e5f1fb}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);margin-top:5px;flex:none}.hidden{display:none!important}
+    @media(max-width:1050px){.app{grid-template-columns:215px minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.two-col{grid-template-columns:1fr}.chart-wrap{height:430px}}
+    @media(max-width:720px){.app{display:block}.sidebar{position:fixed;left:-270px;top:0;width:250px;transition:left .2s;box-shadow:var(--shadow)}.sidebar.open{left:0}.hamb{display:inline-block}.topbar{align-items:flex-start}.top-actions{gap:5px}.date-pill{display:none}.main{padding:17px 13px 35px}.topbar{margin-bottom:20px}.stats{gap:9px}.card{padding:13px}.stat-value{font-size:19px}.chart-wrap{height:390px}.portfolio-form{grid-template-columns:1fr 1fr}.portfolio-form button{grid-column:span 2}.three-col{grid-template-columns:1fr}.page-heading{align-items:start;flex-direction:column}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">H</div><div><div class="brand-name">HERO<span>INVESTMENT</span></div><div class="brand-sub">GLOBAL MARKET INTELLIGENCE</div></div></div>
+    <div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav" aria-label="Huvudmeny">
+        <button class="active" data-page="dashboard"><span class="ico">◫</span>Översikt</button>
+        <button data-page="technical"><span class="ico">⌁</span>Teknisk analys</button>
+        <button data-page="discovery"><span class="ico">✧</span>AI Discovery</button>
+        <button data-page="stocks"><span class="ico">▤</span>Aktiescanner</button>
+        <button data-page="funds"><span class="ico">◈</span>Fondscanner</button>
+        <button data-page="portfolio"><span class="ico">▣</span>Min bevakningslista</button>
+        <button data-page="research"><span class="ico">⌕</span>Bolagsresearch</button>
+        <button data-page="analyst"><span class="ico">✳</span>AI-analytiker</button>
+      </nav>
+    </div>
+    <div class="side-bottom"><strong>Utbildande analysverktyg</strong><p>Heroinvestment hjälper dig att utforska marknader och förstå indikatorer. Inga köp- eller säljorder utförs här.</p></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:11px"><button class="hamb" id="hamb" aria-label="Öppna meny">☰</button><div><div class="eyebrow">GLOBAL FINANCIAL PLATFORM</div><h1 id="page-title">Marknadsöversikt</h1></div></div>
+      <div class="top-actions"><span class="market-pill"><i></i>MARKET DATA</span><span class="date-pill" id="today"></span></div>
+    </header>
+
+    <section class="page active" id="page-dashboard">
+      <div class="page-heading"><div><h2>Välkommen till Heroinvestment</h2><p>En samlad vy för global marknadsbevakning och teknisk analys.</p></div><button class="primary-btn" data-go="technical">Öppna analys ↗</button></div>
+      <div class="grid stats">
+        <div class="card"><div class="stat-label">ANALYSVERKTYG</div><div class="stat-value">08</div><div class="stat-foot">Olika arbetsytor</div></div>
+        <div class="card"><div class="stat-label">MARKNADSFOKUS</div><div class="stat-value">GLOBAL</div><div class="stat-foot">Aktier och börshandlade fonder</div></div>
+        <div class="card"><div class="stat-label">AI-ANALYTIKER</div><div class="stat-value gold">Gemini</div><div class="stat-foot">Kräver separat API-konfiguration</div></div>
+        <div class="card"><div class="stat-label">BEVAKADE SYMBOLER</div><div class="stat-value" id="watch-count">0</div><div class="stat-foot">Sparas lokalt i din webbläsare</div></div>
+      </div>
+      <div class="grid two-col">
+        <div class="card"><div class="card-head"><div><div class="card-title">Marknadens puls</div><div class="card-sub">Globalt marknadsflöde från TradingView</div></div><span class="tag">LIVE WIDGET</span></div><div id="ticker" style="min-height:85px"></div></div>
+        <div class="card"><div class="card-head"><div><div class="card-title">Snabbstart</div><div class="card-sub">Kom igång med plattformen</div></div></div><div class="feature-list"><div class="feature"><span class="dot"></span><span><b>Teknisk analys</b><br>Studera prisdiagram och indikatorer.</span></div><div class="feature"><span class="dot"></span><span><b>Discovery</b><br>Utforska bolag och marknadsteman.</span></div><div class="feature"><span class="dot"></span><span><b>AI-analytiker</b><br>Få pedagogiska förklaringar av marknadsbegrepp.</span></div></div></div>
+      </div>
+      <div class="grid two-col" style="margin-top:15px">
+        <div class="card"><div class="card-head"><div><div class="card-title">Snabbdiagram</div><div class="card-sub">Apple · NASDAQ:AAPL · Daglig vy</div></div><button class="link-btn" data-go="technical">Full analys</button></div><div id="dashboard-chart" style="height:340px"></div></div>
+        <div class="card"><div class="card-head"><div><div class="card-title">Min bevakningslista</div><div class="card-sub">Dina sparade symboler</div></div><button class="link-btn" data-go="portfolio">Visa alla</button></div><div id="dashboard-watch" class="watchlist"></div></div>
+      </div>
+      <div class="notice warn" style="margin-top:15px"><strong>Observera:</strong> Marknadsdata kan vara fördröjd och varierar mellan börser. Den här plattformen är ett utbildande analysverktyg, inte personlig investeringsrådgivning.</div>
+    </section>
+
+    <section class="page" id="page-technical">
+      <div class="page-heading"><div><h2>Teknisk analys</h2><p>Interaktiva diagram och indikatorer för den valda marknaden.</p></div><span class="tag">TRADINGVIEW</span></div>
+      <div class="card"><div class="card-head"><div><div class="card-title">Välj instrument</div><div class="card-sub">Exempel: NASDAQ:AAPL, NASDAQ:NVDA, OMXSTO:VOLV_B</div></div></div><div class="searchbar"><input class="field" id="symbol-input" value="NASDAQ:AAPL" aria-label="Aktiesymbol"><button class="primary-btn" id="load-symbol">Analysera</button></div><div class="symbol-row" style="margin-top:11px"><button class="symbol-chip" data-symbol="NASDAQ:AAPL">AAPL</button><button class="symbol-chip" data-symbol="NASDAQ:NVDA">NVDA</button><button class="symbol-chip" data-symbol="NASDAQ:MSFT">MSFT</button><button class="symbol-chip" data-symbol="OMXSTO:VOLV_B">VOLV B</button><button class="symbol-chip" data-symbol="OMXSTO:ERIC_B">ERIC B</button></div></div>
+      <div class="card" style="margin-top:15px"><div class="card-head"><div><div class="card-title" id="chart-symbol-title">NASDAQ:AAPL</div><div class="card-sub">Candlestick · RSI · MACD · Bollinger Bands</div></div><span class="tag">INTERAKTIVT DIAGRAM</span></div><div class="chart-wrap" id="main-chart"></div></div>
+      <div class="grid two-col" style="margin-top:15px"><div class="card"><div class="card-head"><div><div class="card-title">Teknisk sammanfattning</div><div class="card-sub">TradingViews indikatoröversikt</div></div></div><div id="technical-summary" style="height:360px"></div></div><div class="card"><div class="card-head"><div><div class="card-title">Indikatorguide</div><div class="card-sub">Vad verktygen visar</div></div></div><div class="feature-list"><div class="feature"><span class="tag">RSI</span><span><b>Relative Strength Index</b><br>Momentumindikator som ofta visas på en skala 0–100.</span></div><div class="feature"><span class="tag">MACD</span><span><b>Moving Average Convergence Divergence</b><br>Jämför glidande medelvärden för att studera momentum.</span></div><div class="feature"><span class="tag">EMA</span><span><b>Exponentiellt glidande medelvärde</b><br>Ger större vikt åt nyare prisdata.</span></div><div class="feature"><span class="tag">BB</span><span><b>Bollinger Bands</b><br>Visar prisets rörelse i förhållande till ett glidande medelvärde och volatilitet.</span></div></div></div></div>
+    </section>
+
+    <section class="page" id="page-discovery">
+      <div class="page-heading"><div><h2>AI Discovery</h2><p>Utforska bolag, branscher och marknadsteman. Använd symboler för att öppna diagram.</p></div></div>
+      <div class="grid three-col"><div class="card"><div class="card-title">Teknik</div><p class="card-sub">Exempel på bevakningsbara bolag</p><div class="symbol-row" style="margin-top:14px"><button class="symbol-chip" data-symbol="NASDAQ:NVDA">NVIDIA</button><button class="symbol-chip" data-symbol="NASDAQ:MSFT">Microsoft</button><button class="symbol-chip" data-symbol="NASDAQ:GOOGL">Alphabet</button></div></div><div class="card"><div class="card-title">Industri</div><p class="card-sub">Exempel på bevakningsbara bolag</p><div class="symbol-row" style="margin-top:14px"><button class="symbol-chip" data-symbol="OMXSTO:VOLV_B">Volvo B</button><button class="symbol-chip" data-symbol="NYSE:CAT">Caterpillar</button><button class="symbol-chip" data-symbol="NYSE:GE">GE</button></div></div><div class="card"><div class="card-title">Hälsa</div><p class="card-sub">Exempel på bevakningsbara bolag</p><div class="symbol-row" style="margin-top:14px"><button class="symbol-chip" data-symbol="NYSE:JNJ">J&J</button><button class="symbol-chip" data-symbol="NASDAQ:AMGN">Amgen</button><button class="symbol-chip" data-symbol="NYSE:LLY">Eli Lilly</button></div></div></div>
+      <div class="card" style="margin-top:15px"><div class="card-head"><div><div class="card-title">Global marknadskarta</div><div class="card-sub">Översikt över marknadsrörelser från TradingView</div></div></div><div id="market-heatmap" style="height:520px"></div></div>
+      <div class="notice" style="margin-top:15px">Discovery-kategorierna är startpunkter för egen research, inte rekommendationer eller en automatisk rangordning av investeringar.</div>
+    </section>
+
+    <section class="page" id="page-stocks">
+      <div class="page-heading"><div><h2>Aktiescanner</h2><p>Utforska aktier med TradingViews inbäddade screener.</p></div><a class="link-btn" href="https://www.tradingview.com/markets/stocks/" target="_blank" rel="noopener">Öppna full screener ↗</a></div>
+      <div class="card"><div class="card-head"><div><div class="card-title">Global stock screener</div><div class="card-sub">Filtrering och tillgängliga marknader styrs av TradingView.</div></div><span class="tag">EXTERN DATA</span></div><div id="stock-screener" style="height:650px"></div><p class="widget-note">Om widgeten inte visas, använd länken ovan. Viss data kan kräva ett separat TradingView-konto.</p></div>
+    </section>
+
+    <section class="page" id="page-funds">
+      <div class="page-heading"><div><h2>Fondscanner</h2><p>Utforska ETF:er och börshandlade fonder.</p></div><a class="link-btn" href="https://www.tradingview.com/markets/etfs/" target="_blank" rel="noopener">Öppna ETF-översikt ↗</a></div>
+      <div class="grid two-col"><div class="card"><div class="card-title">ETF-marknadskarta</div><div class="card-sub">Översikt över börshandlade fonder</div><div id="etf-heatmap" style="height:520px;margin-top:12px"></div></div><div class="card"><div class="card-title">Fondresearch</div><div class="card-sub">Saker att kontrollera när du jämför fonder</div><div class="feature-list" style="margin-top:15px"><div class="feature"><span class="dot"></span><span><b>Index och exponering</b><br>Vilket index eller vilken marknad försöker fonden följa?</span></div><div class="feature"><span class="dot"></span><span><b>Avgift</b><br>Jämför årlig avgift och andra kostnader.</span></div><div class="feature"><span class="dot"></span><span><b>Valuta och risk</b><br>Undersök valutaexponering, geografisk spridning och risknivå.</span></div><div class="feature"><span class="dot"></span><span><b>Fondfakta</b><br>Läs faktablad och fondens officiella dokumentation.</span></div></div><div class="notice" style="margin-top:17px">Fonddata och filter kan skilja sig mellan marknadsplatser. Kontrollera alltid fondens officiella faktablad.</div></div></div>
+    </section>
+
+    <section class="page" id="page-portfolio">
+      <div class="page-heading"><div><h2>Min bevakningslista</h2><p>Spara symboler lokalt i den här webbläsaren. Ingen mäklare eller depå är ansluten.</p></div></div>
+      <div class="card"><div class="card-title">Lägg till symbol</div><div class="card-sub" style="margin-bottom:12px">Exempel: NASDAQ:AAPL eller OMXSTO:VOLV_B</div><div class="searchbar"><input class="field" id="watch-input" placeholder="Börs:SYMBOL" aria-label="Symbol att bevaka"><button class="primary-btn" id="add-watch">Lägg till</button></div></div>
+      <div class="card" style="margin-top:15px"><div class="card-head"><div><div class="card-title">Sparade instrument</div><div class="card-sub">Klicka på en symbol för att öppna teknisk analys.</div></div><span class="tag" id="portfolio-count">0 SYMBOLER</span></div><div id="portfolio-list" class="watchlist"></div></div>
+      <div class="notice" style="margin-top:15px">Bevakningslistan lagras i localStorage på din enhet. Den synkas inte mellan olika enheter och är inte en riktig investeringsportfölj.</div>
+    </section>
+
+    <section class="page" id="page-research">
+      <div class="page-heading"><div><h2>Bolagsresearch</h2><p>Sök ett bolag eller en ticker för att visa bolagsöversikt.</p></div></div>
+      <div class="card"><div class="searchbar"><input class="field" id="research-input" value="NASDAQ:AAPL" aria-label="Bolagssymbol"><button class="primary-btn" id="research-load">Visa bolag</button></div></div>
+      <div class="card" style="margin-top:15px"><div class="card-head"><div><div class="card-title" id="research-title">NASDAQ:AAPL</div><div class="card-sub">Bolagsöversikt och marknadsinformation</div></div></div><div id="company-overview" style="height:520px"></div></div>
+    </section>
+
+    <section class="page" id="page-analyst">
+      <div class="page-heading"><div><h2>AI-analytiker</h2><p>Ställ frågor om tekniska indikatorer, marknadsbegrepp och bolagsresearch.</p></div><span class="tag gold">GEMINI · API KRÄVS</span></div>
+      <div class="grid two-col"><div class="card ai-box"><div class="card-head"><div><div class="card-title">Heroinvestment AI</div><div class="card-sub">Pedagogiska förklaringar – inte personliga köp- eller säljråd</div></div><span class="tag">AI ASSISTANT</span></div><div class="chat-log" id="chat-log"><div class="bubble bot">Hej! Jag är Heroinvestments AI-analytiker. Jag kan hjälpa dig att förstå RSI, MACD, trender, riskspridning och hur man granskar bolagsinformation.\n\nGemini-kopplingen aktiveras när en API-nyckel har lagts till säkert i Cloudflare.</div></div><div class="chat-compose"><textarea class="field" id="chat-input" placeholder="Exempel: Förklara skillnaden mellan RSI och MACD…" aria-label="Skriv en fråga"></textarea><button class="primary-btn" id="send-chat">Skicka</button></div></div><div class="card"><div class="card-title">Vad AI:n kan hjälpa till med</div><div class="feature-list" style="margin-top:15px"><div class="feature"><span class="dot"></span><span><b>Teknisk utbildning</b><br>Förklara indikatorer, diagrammönster och begrepp.</span></div><div class="feature"><span class="dot"></span><span><b>Bolagsresearch</b><br>Hjälpa dig strukturera frågor om affärsmodell, konkurrenter och risker.</span></div><div class="feature"><span class="dot"></span><span><b>Källkritik</b><br>Skilja mellan verifierade uppgifter, antaganden och osäkerhet.</span></div><div class="feature"><span class="dot"></span><span><b>Riskförståelse</b><br>Förklara volatilitet, diversifiering och möjliga osäkerheter.</span></div></div><div class="notice warn" style="margin-top:18px"><strong>Ingen prisprognos:</strong> AI:n ska inte hitta på livekurser, nyheter eller ge personliga instruktioner om att köpa eller sälja värdepapper.</div></div></div>
+    </section>
+
+    <footer class="footer">© <span id="year"></span> HEROINVESTMENT · Global Market Intelligence<br>Marknadsdata och diagram tillhandahålls av TradingView där widgetar visas. Heroinvestment är ett fristående utbildningsprojekt och är inte en bank, mäklare eller finansiell rådgivare. Informationen är generell, kan vara fördröjd eller ofullständig och ska inte användas som enda underlag för ekonomiska beslut.</footer>
+  </main>
+</div>
+<script>
+(function(){
+  const $ = (s, r=document) => r.querySelector(s);
+  const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+  const pageNames={dashboard:'Marknadsöversikt',technical:'Teknisk analys',discovery:'AI Discovery',stocks:'Aktiescanner',funds:'Fondscanner',portfolio:'Min bevakningslista',research:'Bolagsresearch',analyst:'AI-analytiker'};
+  $('#today').textContent=new Intl.DateTimeFormat('sv-SE',{dateStyle:'medium'}).format(new Date());
+  $('#year').textContent=new Date().getFullYear();
+  let currentSymbol='NASDAQ:AAPL';
+  const safeSymbol=s=>/^[A-Z0-9._:-]{1,40}$/.test(s.trim().toUpperCase());
+  function go(page){
+    if(!pageNames[page])return;
+    $$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));
+    $$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+    $('#page-title').textContent=pageNames[page];
+    $('#sidebar').classList.remove('open');
+    if(page==='technical')loadChart(currentSymbol);
+    if(page==='stocks')loadScreener();
+    if(page==='funds')loadEtfHeatmap();
+    if(page==='research')loadOverview($('#research-input').value.trim().toUpperCase()||currentSymbol);
+    if(page==='discovery')loadMarketHeatmap();
+    if(page==='portfolio')renderWatch();
+  }
+  $$('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+  $$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+  $('#hamb').addEventListener('click',()=>$('#sidebar').classList.toggle('open'));
+  function widget(id,filename,config){
+    const el=$('#'+id);if(!el)return;el.innerHTML='';
+    const outer=document.createElement('div');outer.className='tradingview-widget-container';outer.style.width='100%';outer.style.height='100%';
+    const inner=document.createElement('div');inner.className='tradingview-widget-container__widget';inner.style.width='100%';inner.style.height='100%';
+    const s=document.createElement('script');s.src='https://s3.tradingview.com/external-embedding/embed-widget-'+filename+'.js';s.async=true;s.textContent=JSON.stringify(config);
+    outer.append(inner,s);el.append(outer);
+  }
+  function chartConfig(symbol,height){return {autosize:true,symbol,interval:'D',timezone:'Europe/Stockholm',theme:'dark',style:'1',locale:'sv_SE',allow_symbol_change:true,calendar:false,hide_side_toolbar:false,withdateranges:true,details:true,hotlist:false,studies:['STD;RSI','STD;MACD','STD;Bollinger Bands'],support_host:'https://www.tradingview.com'};}
+  function loadChart(symbol){
+    if(!safeSymbol(symbol)){alert('Skriv en giltig symbol, till exempel NASDAQ:AAPL.');return;}
+    currentSymbol=symbol.trim().toUpperCase();$('#symbol-input').value=currentSymbol;$('#chart-symbol-title').textContent=currentSymbol;
+    widget('main-chart','advanced-chart',chartConfig(currentSymbol));
+    widget('technical-summary','technical-analysis',{interval:'1D',width:'100%',height:'100%',isTransparent:true,symbol:currentSymbol,showIntervalTabs:true,displayMode:'single',locale:'sv_SE',colorTheme:'dark'});
+  }
+  $('#load-symbol').addEventListener('click',()=>loadChart($('#symbol-input').value));
+  $('#symbol-input').addEventListener('keydown',e=>{if(e.key==='Enter')loadChart(e.target.value)});
+  $$('[data-symbol]').forEach(b=>b.addEventListener('click',()=>{currentSymbol=b.dataset.symbol;go('technical');loadChart(currentSymbol)}));
+  widget('ticker','ticker-tape',{symbols:[{proName:'FOREXCOM:SPXUSD',title:'S&P 500'},{proName:'NASDAQ:NDX',title:'NASDAQ 100'},{proName:'OMXSTO:OMXS30',title:'OMXS30'},{proName:'NASDAQ:AAPL',title:'Apple'},{proName:'NASDAQ:NVDA',title:'NVIDIA'},{proName:'NASDAQ:MSFT',title:'Microsoft'}],showSymbolLogo:true,isTransparent:true,displayMode:'adaptive',colorTheme:'dark',locale:'sv_SE'});
+  widget('dashboard-chart','advanced-chart',chartConfig('NASDAQ:AAPL'));
+  function loadMarketHeatmap(){if($('#market-heatmap').dataset.loaded)return;$('#market-heatmap').dataset.loaded='1';widget('market-heatmap','stock-heatmap',{exchanges:[],dataSource:'SPX500',grouping:'sector',blockSize:'market_cap_basic',blockColor:'change',locale:'sv_SE',symbolUrl:'',colorTheme:'dark',hasTopBar:true,isTransparent:true,width:'100%',height:'100%'});}
+  function loadEtfHeatmap(){if($('#etf-heatmap').dataset.loaded)return;$('#etf-heatmap').dataset.loaded='1';widget('etf-heatmap','etf-heatmap',{dataSource:'AllUS',blockSize:'aum',blockColor:'change',locale:'sv_SE',symbolUrl:'',colorTheme:'dark',hasTopBar:true,isTransparent:true,width:'100%',height:'100%'});}
+  function loadScreener(){if($('#stock-screener').dataset.loaded)return;$('#stock-screener').dataset.loaded='1';widget('stock-screener','screener',{width:'100%',height:'100%',defaultColumn:'overview',defaultScreen:'most_capitalized',market:'america',showToolbar:true, colorTheme:'dark',locale:'sv_SE',isTransparent:true});}
+  function loadOverview(symbol){if(!safeSymbol(symbol))return;$('#research-title').textContent=symbol;widget('company-overview','symbol-overview',{symbols:[[symbol]],chartOnly:false,width:'100%',height:'100%',locale:'sv_SE',colorTheme:'dark',isTransparent:true,showVolume:true,showMA:true,hideDateRanges:false});}
+  $('#research-load').addEventListener('click',()=>loadOverview($('#research-input').value.trim().toUpperCase()));
+  $('#research-input').addEventListener('keydown',e=>{if(e.key==='Enter')loadOverview(e.target.value.trim().toUpperCase())});
+  const WATCH_KEY='heroinvestment_watchlist_v1';
+  function getWatch(){try{return JSON.parse(localStorage.getItem(WATCH_KEY)||'[]').filter(x=>typeof x==='string'&&safeSymbol(x))}catch{return []}}
+  function setWatch(list){localStorage.setItem(WATCH_KEY,JSON.stringify([...new Set(list)].slice(0,50)));renderWatch()}
+  function renderWatch(){const list=getWatch();$('#watch-count').textContent=list.length;$('#portfolio-count').textContent=list.length+' SYMBOLER';
+    const html=list.length?list.map(s=>`<div class="watch-row"><button class="symbol-chip" data-open-symbol="${s}">${s}</button><button class="remove" data-remove-symbol="${s}" aria-label="Ta bort ${s}">×</button></div>`).join(''):'<div class="empty">Inga symboler ännu. Lägg till en symbol ovan.</div>';
+    $('#portfolio-list').innerHTML=html;$('#dashboard-watch').innerHTML=list.slice(0,5).map(s=>`<div class="watch-row"><button class="symbol-chip" data-open-symbol="${s}">${s}</button><span class="tag neutral">BEVAKAS</span></div>`).join('')||'<div class="empty">Din lista är tom.</div>';
+    $$('[data-open-symbol]').forEach(b=>b.addEventListener('click',()=>{currentSymbol=b.dataset.openSymbol;go('technical');loadChart(currentSymbol)}));
+    $$('[data-remove-symbol]').forEach(b=>b.addEventListener('click',()=>setWatch(getWatch().filter(s=>s!==b.dataset.removeSymbol))));
+  }
+  $('#add-watch').addEventListener('click',()=>{const v=$('#watch-input').value.trim().toUpperCase();if(!safeSymbol(v)){alert('Ange en giltig symbol.');return;}setWatch([...getWatch(),v]);$('#watch-input').value='';});
+  $('#watch-input').addEventListener('keydown',e=>{if(e.key==='Enter')$('#add-watch').click()});renderWatch();loadChart(currentSymbol);loadOverview(currentSymbol);
+  const log=$('#chat-log');
+  function addBubble(text,who){const b=document.createElement('div');b.className='bubble '+who;b.textContent=text;log.append(b);log.scrollTop=log.scrollHeight;}
+  async function sendChat(){const input=$('#chat-input');const prompt=input.value.trim();if(!prompt)return;if(prompt.length>1800){addBubble('Håll frågan under 1 800 tecken.','bot');return;}input.value='';addBubble(prompt,'user');const pending=document.createElement('div');pending.className='bubble bot';pending.textContent='Jag undersöker frågan…';log.append(pending);log.scrollTop=log.scrollHeight;
+    try{const res=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:prompt})});const data=await res.json();pending.textContent=data.reply||data.error||'AI-tjänsten gav inget svar.';}
+    catch(e){pending.textContent='AI-kopplingen är inte aktiverad ännu. Lägg till GEMINI_API_KEY som en hemlig miljövariabel i Cloudflare och publicera backend-funktionen. Under tiden kan du använda mig för att förstå tekniska begrepp.';}
+  }
+  $('#send-chat').addEventListener('click',sendChat);$('#chat-input').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat()}});
+  window.addEventListener('resize',()=>{});
+})();
+</script>
+</body>
+</html>
