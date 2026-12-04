@@ -47,12 +47,51 @@
     </div>
 
     <div class="top-actions">
-      <select id="market-select" class="field" aria-label="Välj marknad" style="width:auto">
-        <option value="global">Global marknad</option>
-        <option value="europe">Europa</option>
-        <option value="nordics">Skandinavien & Norden</option>
-        <option value="usa">USA</option>
-      </select>
+    <select id="market-select" class="field" aria-label="Välj marknad" style="width:auto">
+  <option value="global">Hela världen</option>
+
+  <optgroup label="Norden">
+    <option value="SE">Sverige</option>
+    <option value="NO">Norge</option>
+    <option value="DK">Danmark</option>
+    <option value="FI">Finland</option>
+    <option value="IS">Island</option>
+  </optgroup>
+
+  <optgroup label="EU">
+    <option value="AT">Österrike</option>
+    <option value="BE">Belgien</option>
+    <option value="BG">Bulgarien</option>
+    <option value="HR">Kroatien</option>
+    <option value="CY">Cypern</option>
+    <option value="CZ">Tjeckien</option>
+    <option value="EE">Estland</option>
+    <option value="FR">Frankrike</option>
+    <option value="DE">Tyskland</option>
+    <option value="GR">Grekland</option>
+    <option value="HU">Ungern</option>
+    <option value="IE">Irland</option>
+    <option value="IT">Italien</option>
+    <option value="LV">Lettland</option>
+    <option value="LT">Litauen</option>
+    <option value="LU">Luxemburg</option>
+    <option value="MT">Malta</option>
+    <option value="NL">Nederländerna</option>
+    <option value="PL">Polen</option>
+    <option value="PT">Portugal</option>
+    <option value="RO">Rumänien</option>
+    <option value="SK">Slovakien</option>
+    <option value="SI">Slovenien</option>
+    <option value="ES">Spanien</option>
+    <option value="SE">Sverige</option>
+    <option value="DK">Danmark</option>
+    <option value="FI">Finland</option>
+  </optgroup>
+
+  <optgroup label="USA">
+    <option value="US">USA</option>
+  </optgroup>
+</select>
 
       <span class="date-pill" id="today"></span>
     </div>
@@ -132,34 +171,52 @@
   let currentMarket = 'global';
 
 const marketSettings = {
-  global: {
-    label: 'Global marknad',
-    tradingViewMarket: 'america',
-    defaultSymbol: 'NASDAQ:AAPL'
-  },
-  europe: {
-    label: 'Europa',
-    tradingViewMarket: 'europe',
-    defaultSymbol: 'XETR:SAP'
-  },
-  nordics: {
-    label: 'Skandinavien & Norden',
-    tradingViewMarket: 'europe',
-    defaultSymbol: 'OMXSTO:VOLV_B'
-  },
-  usa: {
-    label: 'USA',
-    tradingViewMarket: 'america',
-    defaultSymbol: 'NASDAQ:AAPL'
-  }
-};
+  global: { label: 'Hela världen', tradingViewMarket: 'america' },
 
+  SE: { label: 'Sverige', tradingViewMarket: 'europe' },
+  NO: { label: 'Norge', tradingViewMarket: 'europe' },
+  DK: { label: 'Danmark', tradingViewMarket: 'europe' },
+  FI: { label: 'Finland', tradingViewMarket: 'europe' },
+  IS: { label: 'Island', tradingViewMarket: 'europe' },
+
+  AT: { label: 'Österrike', tradingViewMarket: 'europe' },
+  BE: { label: 'Belgien', tradingViewMarket: 'europe' },
+  BG: { label: 'Bulgarien', tradingViewMarket: 'europe' },
+  HR: { label: 'Kroatien', tradingViewMarket: 'europe' },
+  CY: { label: 'Cypern', tradingViewMarket: 'europe' },
+  CZ: { label: 'Tjeckien', tradingViewMarket: 'europe' },
+  EE: { label: 'Estland', tradingViewMarket: 'europe' },
+  FR: { label: 'Frankrike', tradingViewMarket: 'europe' },
+  DE: { label: 'Tyskland', tradingViewMarket: 'europe' },
+  GR: { label: 'Grekland', tradingViewMarket: 'europe' },
+  HU: { label: 'Ungern', tradingViewMarket: 'europe' },
+  IE: { label: 'Irland', tradingViewMarket: 'europe' },
+  IT: { label: 'Italien', tradingViewMarket: 'europe' },
+  LV: { label: 'Lettland', tradingViewMarket: 'europe' },
+  LT: { label: 'Litauen', tradingViewMarket: 'europe' },
+  LU: { label: 'Luxemburg', tradingViewMarket: 'europe' },
+  MT: { label: 'Malta', tradingViewMarket: 'europe' },
+  NL: { label: 'Nederländerna', tradingViewMarket: 'europe' },
+  PL: { label: 'Polen', tradingViewMarket: 'europe' },
+  PT: { label: 'Portugal', tradingViewMarket: 'europe' },
+  RO: { label: 'Rumänien', tradingViewMarket: 'europe' },
+  SK: { label: 'Slovakien', tradingViewMarket: 'europe' },
+  SI: { label: 'Slovenien', tradingViewMarket: 'europe' },
+  ES: { label: 'Spanien', tradingViewMarket: 'europe' },
+
+  US: { label: 'USA', tradingViewMarket: 'america' }
+};
 $('#market-select').addEventListener('change', function() {
   currentMarket = this.value;
 
-  currentSymbol = marketSettings[currentMarket].defaultSymbol;
+  const settings = marketSettings[currentMarket];
 
-  $('#symbol-input').value = currentSymbol;
+  if (!settings) return;
+
+  if (settings.defaultSymbol) {
+    currentSymbol = settings.defaultSymbol;
+    $('#symbol-input').value = currentSymbol;
+  }
 
   if ($('#page-technical').classList.contains('active')) {
     loadChart(currentSymbol);
@@ -171,6 +228,10 @@ $('#market-select').addEventListener('change', function() {
 
   if ($('#page-funds').classList.contains('active')) {
     loadEtfHeatmap();
+  }
+
+  if ($('#page-dashboard').classList.contains('active')) {
+    loadMarketHeatmap();
   }
 });
   const safeSymbol=s=>/^[A-Z0-9._:-]{1,40}$/.test(s.trim().toUpperCase());
