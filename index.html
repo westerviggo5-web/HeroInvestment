@@ -131,7 +131,42 @@
 
     <section class="page" id="page-stocks">
       <div class="page-heading"><div><h2>Aktiescanner</h2><p>Utforska aktier med TradingViews inbäddade screener.</p></div><a class="link-btn" href="https://www.tradingview.com/markets/stocks/" target="_blank" rel="noopener">Öppna full screener ↗</a></div>
-      <div class="card"><div class="card-head"><div><div class="card-title">Global stock screener</div><div class="card-sub">Filtrering och tillgängliga marknader styrs av TradingView.</div></div><span class="tag">EXTERN DATA</span></div><div id="stock-screener" style="height:650px"></div><p class="widget-note">Om widgeten inte visas, använd länken ovan. Viss data kan kräva ett separat TradingView-konto.</p></div>
+   <div class="card">
+  <div class="card-head">
+    <div>
+      <div class="card-title">Heroinvestment Stock Scanner</div>
+      <div class="card-sub">Sök och filtrera aktier från olika marknader.</div>
+    </div>
+    <span class="tag">MARKET SCANNER</span>
+  </div>
+
+  <div class="scanner-controls">
+    <input id="scanner-search" class="field"
+      type="text" placeholder="Sök bolag eller aktiesymbol...">
+
+    <select id="scanner-country" class="field">
+      <option value="ALL">Alla marknader</option>
+      <option value="SE">Sverige</option>
+      <option value="NO">Norge</option>
+      <option value="DK">Danmark</option>
+      <option value="FI">Finland</option>
+      <option value="EU">Övriga Europa</option>
+      <option value="US">USA</option>
+    </select>
+
+    <select id="scanner-sort" class="field">
+      <option value="name">Namn</option>
+      <option value="change">Förändring</option>
+      <option value="price">Pris</option>
+    </select>
+  </div>
+
+  <div id="scanner-status" class="widget-note">
+    Skannern väntar på marknadsdata.
+  </div>
+
+  <div id="scanner-results"></div>
+</div>
     </section>
 
     <section class="page" id="page-funds">
@@ -308,19 +343,87 @@ function loadEtfHeatmap(){
     height: '100%'
   });
 }
-  function loadScreener(){
-  widget('stock-screener','screener',{
-    width:'100%',
-    height:'100%',
-    defaultColumn:'overview',
-    defaultScreen:'most_capitalized',
-    market:marketSettings[currentMarket].tradingViewMarket,
-    showToolbar:true,
-    colorTheme:'dark',
-    locale:'sv_SE',
-    isTransparent:true
-  });
+
+function loadScreener(){
+  const container = document.getElementById('scanner-results');
+  const search = document.getElementById('scanner-search');
+  const country = document.getElementById('scanner-country');
+  const sort = document.getElementById('scanner-sort');
+  const results = document.getElementById('scanner-results');
+  const status = document.getElementById('scanner-status');
+
+  if (!container || !search || !country || !sort || !results || !status) return;
+
+  async function updateScanner(){
+    status.textContent = 'Hämtar marknadsdata...';
+    results.replaceChildren();
+
+    const params = new URLSearchParams({
+      country: country.value,
+      search: search.value.trim(),
+      sort: sort.value
+    });
+
+    try {
+      const response = await fetch('/api/stocks?' + params);
+
+      if (!response.ok) throw new Error('API-fel');
+
+      const data = await response.json();
+      const stocks = Array.isArray(data.stocks) ? data.stocks : [];
+
+      if (!stocks.length) {
+        status.textContent = 'Inga aktier hittades.';
+        return;
+      }
+
+      status.textContent = data.source || 'Marknadsdata';
+
+      const table = document.createElement('table');
+      const header = document.createElement('tr');
+
+      ['Bolag', 'Land', 'Pris', 'Förändring'].forEach(label => {
+        const th = document.createElement('th');
+        th.textContent = label;
+        header.append(th);
+      });
+
+      table.append(header);
+
+      stocks.forEach(stock => {
+        const row = document.createElement('tr');
+
+        [
+          stock.name || stock.symbol || 'Okänt',
+          stock.country || '',
+          stock.price == null ? '–' : stock.price + ' ' + (stock.currency || ''),
+          stock.changePercent == null ? '–' : Number(stock.changePercent).toFixed(2) + '%'
+        ].forEach(value => {
+          const cell = document.createElement('td');
+          cell.textContent = String(value);
+          row.append(cell);
+        });
+
+        table.append(row);
+      });
+
+      results.append(table);
+
+    } catch (error) {
+      status.textContent = 'Marknadsdata är inte ansluten ännu. API behöver skapas.';
+    }
+  }
+
+  if (!container.dataset.initialized) {
+    search.addEventListener('input', updateScanner);
+    country.addEventListener('change', updateScanner);
+    sort.addEventListener('change', updateScanner);
+    container.dataset.initialized = 'true';
+  }
+
+  updateScanner();
 }
+
   function loadOverview(symbol){if(!safeSymbol(symbol))return;$('#research-title').textContent=symbol;widget('company-overview','symbol-overview',{symbols:[[symbol]],chartOnly:false,width:'100%',height:'100%',locale:'sv_SE',colorTheme:'dark',isTransparent:true,showVolume:true,showMA:true,hideDateRanges:false});}
   $('#research-load').addEventListener('click',()=>loadOverview($('#research-input').value.trim().toUpperCase()));
   $('#research-input').addEventListener('keydown',e=>{if(e.key==='Enter')loadOverview(e.target.value.trim().toUpperCase())});
