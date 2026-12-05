@@ -67,6 +67,7 @@ input[type=range]{width:100%;accent-color:var(--green)}.small{font-size:11px;col
  function makeData(n,step){let p=100,out=[];for(let i=n-1;i>=0;i--){const time=now-i*step,open=p;p=Math.max(15,p+Math.sin(i*.17)*.28+(Math.random()-.48)*1.25);const close=p;out.push({time,open,high:Math.max(open,close)+Math.random()*.8,low:Math.min(open,close)-Math.random()*.8,close});}return out;}
  function calcEma(period){const k=2/(period+1);let v=data[0].close;return data.map((d,i)=>{v=i===0?d.close:d.close*k+v*(1-k);return {time:d.time,value:v};});}
  function style(v){return v==='dashed'?LineStyle.Dashed:v==='dotted'?LineStyle.Dotted:LineStyle.Solid;}
+
 if(type==='candles'){
   const upColor=document.getElementById('upColor').value;
   const downColor=document.getElementById('downColor').value;
@@ -79,7 +80,6 @@ if(type==='candles'){
   });
   candles.setData(data);
 }
- if(type==='candles'){candles=chart.addSeries(CandlestickSeries,{upColor:upColor.value,downColor:downColor.value,borderVisible:false,wickUpColor:upColor.value,wickDownColor:downColor.value});candles.setData(data);}
  else if(type==='line'){line=chart.addSeries(LineSeries,{color:'#19c58b',lineWidth:2});line.setData(data.map(d=>({time:d.time,value:d.close})));}
  else{area=chart.addSeries(AreaSeries,{lineColor:'#19c58b',topColor:'rgba(25,197,139,.28)',bottomColor:'rgba(25,197,139,0)'});area.setData(data.map(d=>({time:d.time,value:d.close})));}}
  function indicator(id,old,period){if(old)chart.removeSeries(old);if(!document.getElementById(id+'On').checked)return null;const s=chart.addSeries(LineSeries,{color:document.getElementById(id+'Color').value,lineWidth:Number(document.getElementById(id+'Width').value),lineStyle:style(document.getElementById(id+'Style').value),priceLineVisible:false,lastValueVisible:true});s.setData(calcEma(period));return s;}
