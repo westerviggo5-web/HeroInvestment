@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07111e">
+<title>Heroinvestment | Chart Studio</title>
+<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@5.0.8/dist/lightweight-charts.standalone.production.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#07111e;--panel:#0d1a2a;--panel2:#101f31;--line:#203248;--text:#e8f0f8;--muted:#91a4b9;--green:#19c58b;--red:#f06472}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px Inter,system-ui,sans-serif}
+header{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:#091523}
+.brand{font-size:17px;font-weight:800;letter-spacing:.04em}.brand span{color:var(--green)}.sub{color:var(--muted);font-size:12px;margin-top:3px}
+main{max-width:1500px;margin:auto;padding:20px}.notice{padding:10px 13px;border:1px solid #66522a;background:#2a2416;color:#f0d99c;border-radius:9px;margin-bottom:16px;font-size:12px}
+.toolbar,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px}.toolbar{padding:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+button,select{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:7px;padding:8px 11px;font:inherit;cursor:pointer}
+button:hover,button.active{border-color:var(--green);color:var(--green)}button.active{background:#12352f}.symbol{font-weight:800;font-size:16px;margin-right:8px}.spacer{flex:1}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:14px}.chart-panel{padding:14px;min-width:0}.chart-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.price{font-size:12px;color:var(--muted)}
+#chart{height:510px;width:100%}.side{padding:15px}.side h3{margin:2px 0 14px;font-size:14px}.setting{padding:11px 0;border-top:1px solid var(--line)}.setting-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px}.setting label{color:var(--muted);font-size:12px}
+input[type=color]{width:34px;height:26px;padding:2px;border:1px solid var(--line);background:var(--panel2);border-radius:5px}
+input[type=range]{width:100%;accent-color:var(--green)}.small{font-size:11px;color:var(--muted)}.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px}
+.status{color:var(--muted);font-size:11px;margin-top:12px;line-height:1.5}.pill{font-size:11px;padding:4px 7px;border-radius:20px;background:#17352f;color:#7ce0bb}
+@media(max-width:850px){.layout{grid-template-columns:1fr}#chart{height:420px}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.side h3,.status{grid-column:1/-1}}
+@media(max-width:520px){header{padding:0 14px}main{padding:12px}.side{display:block}.chart-head{align-items:flex-start;flex-direction:column}#chart{height:360px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">HERO<span>INVESTMENT</span></div><div class="sub">CHART STUDIO · Teknisk analysmiljö</div></div><span class="pill">PROTOTYP</span></header>
+<main>
+<div class="notice">DEMONSTRATIONSDATA – simulerade exempelkurser, inte riktiga börskurser eller realtidsdata. En licensierad datakälla ansluts separat.</div>
+<section class="toolbar">
+<span class="symbol">DEMO · EXEMPEL</span>
+<button class="active" data-range="1D">1D</button><button data-range="1W">1V</button><button data-range="1M">1M</button><button data-range="3M">3M</button><button data-range="1Y">1Å</button>
+<span class="spacer"></span><label class="small" for="chartType">Diagram</label><select id="chartType"><option value="candles">Candlesticks</option><option value="line">Linje</option><option value="area">Area</option></select>
+</section>
+<div class="layout">
+<section class="panel chart-panel"><div class="chart-head"><div><strong>Prisdiagram</strong><div class="price" id="priceLabel">Simulerat instrument</div></div><div class="small">EMA = exponentiellt glidande medelvärde</div></div><div id="chart"></div></section>
+<aside class="panel side">
+<h3>Indikatorer & utseende</h3>
+<div class="setting">
+<div class="setting-head"><label><input id="ema20On" type="checkbox" checked> EMA 20</label><input id="ema20Color" type="color" value="#f4c95d"></div>
+<div class="row"><label for="ema20Width">Tjocklek</label><span class="small" id="ema20WidthValue">2 px</span></div><input id="ema20Width" type="range" min="1" max="5" value="2">
+<div class="row"><label for="ema20Style">Linjestil</label><select id="ema20Style"><option value="solid">Heldragen</option><option value="dashed">Streckad</option><option value="dotted">Prickad</option></select></div>
+</div>
+<div class="setting">
+<div class="setting-head"><label><input id="ema50On" type="checkbox" checked> EMA 50</label><input id="ema50Color" type="color" value="#61a9ff"></div>
+<div class="row"><label for="ema50Width">Tjocklek</label><span class="small" id="ema50WidthValue">2 px</span></div><input id="ema50Width" type="range" min="1" max="5" value="2">
+<div class="row"><label for="ema50Style">Linjestil</label><select id="ema50Style"><option value="solid">Heldragen</option><option value="dashed">Streckad</option><option value="dotted">Prickad</option></select></div>
+</div>
+<div class="setting">
+<div class="setting-head"><label for="upColor">Uppgångsfärg</label><input id="upColor" type="color" value="#19c58b"></div>
+<div class="setting-head"><label for="downColor">Nedgångsfärg</label><input id="downColor" type="color" value="#f06472"></div>
+<div class="setting-head"><label for="gridOn">Visa rutnät</label><input id="gridOn" type="checkbox" checked></div>
+</div>
+<div class="status">Inställningarna ändras direkt i diagrammet. EMA 20 och EMA 50 kan slås på och av oberoende av varandra. Fler indikatorer, ritverktyg, sparade layouter och marknadsdata byggs vidare efter att prototypen testats.</div>
+</aside>
+</div>
+</main>
+<script>
+(() => {
+ const el=document.getElementById('chart');
+ if(!window.LightweightCharts){el.innerHTML='<p style="color:#f0a0a0;padding:20px">Diagrambiblioteket kunde inte laddas. Kontrollera internetanslutningen och ladda om sidan.</p>';return;}
+ const {createChart,CandlestickSeries,LineSeries,AreaSeries,ColorType,LineStyle}=LightweightCharts;
+ const chart=createChart(el,{width:el.clientWidth,height:el.clientHeight,layout:{background:{type:ColorType.Solid,color:'#0d1a2a'},textColor:'#91a4b9'},grid:{vertLines:{color:'#1b2b3d'},horzLines:{color:'#1b2b3d'}},rightPriceScale:{borderColor:'#293b50'},timeScale:{borderColor:'#293b50',timeVisible:true},crosshair:{mode:1}});
+ let candles=null,line=null,area=null,ema20=null,ema50=null,data=[];
+ const now=Math.floor(Date.now()/1000);
+ function makeData(n,step){let p=100,out=[];for(let i=n-1;i>=0;i--){const time=now-i*step,open=p;p=Math.max(15,p+Math.sin(i*.17)*.28+(Math.random()-.48)*1.25);const close=p;out.push({time,open,high:Math.max(open,close)+Math.random()*.8,low:Math.min(open,close)-Math.random()*.8,close});}return out;}
+ function calcEma(period){const k=2/(period+1);let v=data[0].close;return data.map((d,i)=>{v=i===0?d.close:d.close*k+v*(1-k);return {time:d.time,value:v};});}
+ function style(v){return v==='dashed'?LineStyle.Dashed:v==='dotted'?LineStyle.Dotted:LineStyle.Solid;}
+ function base(){[candles,line,area].forEach(s=>{if(s)chart.removeSeries(s)});candles=line=area=null;const type=document.getElementById('chartType').value;
+ if(type==='candles'){candles=chart.addSeries(CandlestickSeries,{upColor:upColor.value,downColor:downColor.value,borderVisible:false,wickUpColor:upColor.value,wickDownColor:downColor.value});candles.setData(data);}
+ else if(type==='line'){line=chart.addSeries(LineSeries,{color:'#19c58b',lineWidth:2});line.setData(data.map(d=>({time:d.time,value:d.close})));}
+ else{area=chart.addSeries(AreaSeries,{lineColor:'#19c58b',topColor:'rgba(25,197,139,.28)',bottomColor:'rgba(25,197,139,0)'});area.setData(data.map(d=>({time:d.time,value:d.close})));}}
+ function indicator(id,old,period){if(old)chart.removeSeries(old);if(!document.getElementById(id+'On').checked)return null;const s=chart.addSeries(LineSeries,{color:document.getElementById(id+'Color').value,lineWidth:Number(document.getElementById(id+'Width').value),lineStyle:style(document.getElementById(id+'Style').value),priceLineVisible:false,lastValueVisible:true});s.setData(calcEma(period));return s;}
+ function refresh(){base();ema20=indicator('ema20',ema20,20);ema50=indicator('ema50',ema50,50);document.getElementById('priceLabel').textContent='Simulerat exempelpris: '+data[data.length-1].close.toFixed(2)+' · demonstrationsdata';chart.timeScale().fitContent();}
+ function range(r){const m={'1D':[96,900],'1W':[140,3600],'1M':[180,14400],'3M':[180,43200],'1Y':[260,86400]};data=makeData(...m[r]);refresh();document.querySelectorAll('[data-range]').forEach(b=>b.classList.toggle('active',b.dataset.range===r));}
+ document.querySelectorAll('[data-range]').forEach(b=>b.addEventListener('click',()=>range(b.dataset.range)));
+ document.getElementById('chartType').addEventListener('change',refresh);
+ ['ema20On','ema50On','ema20Color','ema50Color','ema20Width','ema50Width','ema20Style','ema50Style','upColor','downColor'].forEach(id=>{document.getElementById(id).addEventListener('input',refresh);document.getElementById(id).addEventListener('change',refresh);});
+ ['ema20Width','ema50Width'].forEach(id=>document.getElementById(id).addEventListener('input',e=>document.getElementById(id+'Value').textContent=e.target.value+' px'));
+ document.getElementById('gridOn').addEventListener('change',e=>{const c=e.target.checked?'#1b2b3d':'#0d1a2a';chart.applyOptions({grid:{vertLines:{color:c},horzLines:{color:c}}});});
+ range('1D');
+ if('ResizeObserver'in window)new ResizeObserver(entries=>entries.forEach(e=>chart.applyOptions({width:e.contentRect.width,height:e.contentRect.height}))).observe(el);
+ else window.addEventListener('resize',()=>chart.applyOptions({width:el.clientWidth,height:el.clientHeight}));
+})();
+</script>
+</body>
+</html>
