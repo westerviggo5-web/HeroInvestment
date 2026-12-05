@@ -332,20 +332,11 @@ function chartConfig(symbol,height){
     withdateranges:true,
     details:true,
     hotlist:false,
-    studies:[
-      'STD;RSI',
-      'STD;MACD',
-      {
-        id:'MAExp@tv-basicstudies',
-        version:60,
-        inputs:{length:20}
-      },
-      {
-        id:'MAExp@tv-basicstudies',
-        version:60,
-        inputs:{length:50}
-      }
-    ],
+   studies:[
+  'STD;RSI',
+  'STD;MACD',
+  'MAExp@tv-basicstudies'
+],
     support_host:'https://www.tradingview.com'
   };
 }
