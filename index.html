@@ -331,17 +331,33 @@ function loadEtfHeatmap(){
 
 
 function loadScreener(){
+
+function loadScreener(){
+  const marketMap = {
+    global: 'america',
+    SE: 'sweden',
+    NO: 'europe',
+    DK: 'europe',
+    FI: 'europe',
+    IS: 'europe',
+    US: 'america'
+  };
+
+  const selectedMarket = marketMap[currentMarket] || 'america';
+
   widget('stock-screener','screener',{
     width:'100%',
     height:650,
     defaultColumn:'overview',
     defaultScreen:'most_capitalized',
+    market:selectedMarket,
     showToolbar:true,
     colorTheme:'dark',
     locale:'sv_SE',
     isTransparent:true
   });
 }
+
 
 
 
