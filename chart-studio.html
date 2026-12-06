@@ -1,646 +1,940 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="sv">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#07111e">
 <title>Heroinvestment | Chart Studio</title>
+
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@5.0.8/dist/lightweight-charts.standalone.production.js"></script>
+
 <style>
-:root{color-scheme:dark;--bg:#07111e;--panel:#0d1a2a;--panel2:#101f31;--line:#203248;--text:#e8f0f8;--muted:#91a4b9;--green:#19c58b;--red:#f06472}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:14px Inter,system-ui,sans-serif}
-header{min-height:68px;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.brand{font-weight:900;letter-spacing:1.5px}.brand span{color:var(--green)}.sub{font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:1px}
-main{max-width:1600px;margin:auto;padding:18px}
-.notice{padding:10px 13px;border:1px solid #66522a;background:#2a2416;color:#f0d99c;border-radius:9px;margin-bottom:14px;font-size:12px}
-.toolbar,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px}
-.toolbar{padding:12px;display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
-button,select{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:7px;padding:8px 11px;font:inherit;cursor:pointer}
-button:hover,button.active{border-color:var(--green);color:var(--green)}button.active{background:#12352f}
-.symbol{font-weight:800;font-size:15px;margin-right:8px}.spacer{flex:1}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:14px}
-.chart-column{display:grid;gap:12px;min-width:0}
-.chart-panel{padding:13px;min-width:0}
-.chart-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px}
-.chart-title{font-weight:750}.price{font-size:12px;color:var(--muted);margin-top:4px}
-.chart{width:100%;height:440px}.subchart{width:100%;height:150px}
-.side{padding:15px;height:max-content;position:sticky;top:12px}
-.side h3{margin:2px 0 12px;font-size:14px}
-.setting{padding:10px 0;border-top:1px solid var(--line)}
-.setting-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}
-label{color:var(--muted);font-size:12px}
-input[type=color]{width:34px;height:26px;padding:2px;border:1px solid var(--line);background:var(--panel2);border-radius:5px}
-input[type=range]{width:100%;accent-color:var(--green)}
-.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px}
-.small,.status{font-size:11px;color:var(--muted)}.status{margin-top:12px;line-height:1.5}
-.pill{font-size:11px;padding:4px 8px;border-radius:20px;background:#17352f;color:#7ce0bb}
-@media(max-width:950px){.layout{grid-template-columns:1fr}.side{position:static}.chart{height:380px}}
-@media(max-width:560px){header{padding:12px 14px}main{padding:11px}.chart{height:320px}.subchart{height:135px}.chart-head{align-items:flex-start;flex-direction:column}}
+:root {
+  --bg:#07111e;
+  --panel:#0d1a2a;
+  --panel2:#101f31;
+  --border:#203248;
+  --text:#e8f0f8;
+  --muted:#91a4b9;
+  --green:#19c58b;
+  --red:#f06472;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:14px Arial,sans-serif;
+}
+header {
+  padding:18px 24px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.brand {
+  font-size:19px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+.brand span {color:var(--green)}
+.subtitle {
+  color:var(--muted);
+  font-size:10px;
+  margin-top:5px;
+  letter-spacing:1.5px;
+}
+main {
+  max-width:1700px;
+  margin:auto;
+  padding:18px;
+}
+.notice {
+  padding:11px;
+  background:#2a2416;
+  color:#f0d99c;
+  border:1px solid #66522a;
+  border-radius:8px;
+  margin-bottom:14px;
+  font-size:12px;
+}
+.toolbar,.panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:11px;
+}
+.toolbar {
+  padding:12px;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+button,select {
+  background:var(--panel2);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:6px;
+  padding:9px 12px;
+  cursor:pointer;
+}
+button:hover,button.active {
+  border-color:var(--green);
+  color:var(--green);
+}
+.spacer {flex:1}
+.layout {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 290px;
+  gap:14px;
+}
+.chart-column {
+  display:grid;
+  gap:12px;
+  min-width:0;
+}
+.chart-panel {
+  padding:13px;
+  min-width:0;
+}
+.chart-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:10px;
+}
+.chart-title {font-weight:bold}
+.small {
+  font-size:11px;
+  color:var(--muted);
+}
+.chart {
+  height:440px;
+  width:100%;
+}
+.subchart {
+  height:155px;
+  width:100%;
+}
+.side {
+  padding:15px;
+  height:max-content;
+  position:sticky;
+  top:12px;
+}
+.side h3 {
+  margin:2px 0 14px;
+  font-size:15px;
+}
+.section-title {
+  color:var(--green);
+  font-size:11px;
+  font-weight:bold;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  margin:17px 0 8px;
+}
+.setting {
+  border-top:1px solid var(--border);
+  padding:10px 0;
+}
+.setting-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+label {
+  color:var(--muted);
+  font-size:12px;
+}
+input[type=color] {
+  width:34px;
+  height:26px;
+  padding:2px;
+  border:1px solid var(--border);
+  border-radius:5px;
+  background:var(--panel2);
+}
+input[type=range] {
+  width:100%;
+  accent-color:var(--green);
+}
+input[type=checkbox] {
+  accent-color:var(--green);
+}
+.range-label {
+  display:flex;
+  justify-content:space-between;
+  margin-top:8px;
+  color:var(--muted);
+  font-size:11px;
+}
+.status {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.5;
+  margin-top:15px;
+}
+.error {
+  color:#ff8585;
+  padding:15px;
+  line-height:1.5;
+}
+@media(max-width:950px) {
+  .layout {grid-template-columns:1fr}
+  .side {position:static}
+}
+@media(max-width:600px) {
+  main {padding:10px}
+  header {padding:13px}
+  .chart {height:330px}
+  .subchart {height:140px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div>
-<div class="brand">HERO<span>INVESTMENT</span></div>
-<div class="sub">CHART STUDIO · TEKNISK ANALYSMILJÖ</div>
-</div>
-<span class="pill">PROTOTYP</span>
+  <div>
+    <div class="brand">HERO<span>INVESTMENT</span></div>
+    <div class="subtitle">CHART STUDIO · TECHNICAL ANALYSIS</div>
+  </div>
+  <span class="small">CHART STUDIO PROTOTYPE</span>
 </header>
 
 <main>
+
 <div class="notice">
-DEMONSTRATIONSDATA – simulerade exempelkurser och volymer, inte riktiga börskurser eller realtidsdata. En licensierad datakälla ansluts separat.
+  DEMONSTRATIONSDATA – alla priser och volymer är simulerade.
+  Detta är inte riktiga börskurser eller realtidsdata.
 </div>
 
-<section class="toolbar">
-<span class="symbol">DEMO · EXEMPEL</span>
-<button class="active" data-range="1D">1D</button>
-<button data-range="1W">1V</button>
-<button data-range="1M">1M</button>
-<button data-range="3M">3M</button>
-<button data-range="1Y">1Å</button>
-<span class="spacer"></span>
-<label for="chartType">Diagram</label>
-<select id="chartType">
-<option value="candles">Candlesticks</option>
-<option value="line">Linje</option>
-<option value="area">Area</option>
-</select>
-</section>
+<div class="toolbar">
+  <strong>DEMO · EXEMPEL</strong>
+  <button class="active" data-range="1D">1D</button>
+  <button data-range="1W">1V</button>
+  <button data-range="1M">1M</button>
+  <button data-range="3M">3M</button>
+  <button data-range="1Y">1Å</button>
+
+  <span class="spacer"></span>
+
+  <label for="chartType">Diagramtyp</label>
+  <select id="chartType">
+    <option value="candles">Candlesticks</option>
+    <option value="line">Linje</option>
+    <option value="area">Area</option>
+  </select>
+</div>
 
 <div class="layout">
-<div class="chart-column">
 
-<section class="panel chart-panel">
-<div class="chart-head">
-<div>
-<div class="chart-title">Prisdiagram</div>
-<div class="price" id="priceLabel">Simulerat instrument</div>
-</div>
-<span class="small">Huvuddiagram</span>
-</div>
-<div id="priceChart" class="chart"></div>
-</section>
+  <div class="chart-column">
 
-<section class="panel chart-panel">
-<div class="chart-head">
-<div class="chart-title">RSI (14)</div>
-<span class="small">Separat indikatorpanel · referensnivåer 30 / 70</span>
-</div>
-<div id="rsiChart" class="subchart"></div>
-</section>
+    <section class="panel chart-panel">
+      <div class="chart-head">
+        <div>
+          <div class="chart-title">Prisdiagram</div>
+          <div class="small" id="priceLabel">Laddar diagram...</div>
+        </div>
+        <span class="small">PRICE CHART</span>
+      </div>
+      <div id="priceChart" class="chart"></div>
+    </section>
 
-<section class="panel chart-panel">
-<div class="chart-head">
-<div class="chart-title">MACD (12, 26, 9)</div>
-<span class="small">MACD · signallinje · histogram</span>
-</div>
-<div id="macdChart" class="subchart"></div>
-</section>
+    <section class="panel chart-panel">
+      <div class="chart-head">
+        <strong>RSI (14)</strong>
+        <span class="small">Överköpt / översålt</span>
+      </div>
+      <div id="rsiChart" class="subchart"></div>
+    </section>
 
-</div>
+    <section class="panel chart-panel">
+      <div class="chart-head">
+        <strong>MACD (12, 26, 9)</strong>
+        <span class="small">MACD · Signal · Histogram</span>
+      </div>
+      <div id="macdChart" class="subchart"></div>
+    </section>
 
-<aside class="panel side">
-<h3>Indikatorbibliotek & utseende</h3>
+  </div>
 
-<div class="setting">
-<div class="setting-head">
-<label><input id="ema20On" type="checkbox" checked> EMA 20</label>
-<input id="ema20Color" type="color" value="#f4c95d">
-</div>
-<div class="row"><label for="ema20Width">Tjocklek</label><span class="small" id="ema20WidthValue">2 px</span></div>
-<input id="ema20Width" type="range" min="1" max="5" value="2">
-</div>
+  <aside class="panel side">
 
-<div class="setting">
-<div class="setting-head">
-<label><input id="ema50On" type="checkbox" checked> EMA 50</label>
-<input id="ema50Color" type="color" value="#61a9ff">
-</div>
-<div class="row"><label for="ema50Width">Tjocklek</label><span class="small" id="ema50WidthValue">2 px</span></div>
-<input id="ema50Width" type="range" min="1" max="5" value="2">
-</div>
+    <h3>Indikatorbibliotek</h3>
 
-<div class="setting">
-<div class="setting-head">
-<label><input id="sma20On" type="checkbox"> SMA 20</label>
-<input id="sma20Color" type="color" value="#d58cff">
-</div>
-</div>
+    <div class="section-title">Trendindikatorer</div>
 
-<div class="setting">
-<div class="setting-head">
-<label><input id="sma50On" type="checkbox"> SMA 50</label>
-<input id="sma50Color" type="color" value="#ff9d5c">
-</div>
-</div>
+    <div class="setting">
+      <div class="setting-head">
+        <label><input id="ema20On" type="checkbox" checked> EMA 20</label>
+        <input id="ema20Color" type="color" value="#f4c95d">
+      </div>
+      <div class="range-label">
+        <span>Linjetjocklek</span>
+        <span id="ema20WidthValue">2 px</span>
+      </div>
+      <input id="ema20Width" type="range" min="1" max="5" value="2">
+    </div>
 
-<div class="setting">
-<div class="setting-head">
-<label><input id="bbOn" type="checkbox"> Bollinger Bands (20, 2)</label>
-<input id="bbColor" type="color" value="#a78bfa">
-</div>
-</div>
+    <div class="setting">
+      <div class="setting-head">
+        <label><input id="ema50On" type="checkbox" checked> EMA 50</label>
+        <input id="ema50Color" type="color" value="#61a9ff">
+      </div>
+      <div class="range-label">
+        <span>Linjetjocklek</span>
+        <span id="ema50WidthValue">2 px</span>
+      </div>
+      <input id="ema50Width" type="range" min="1" max="5" value="2">
+    </div>
 
-<div class="setting">
-<div class="setting-head">
-<label><input id="vwapOn" type="checkbox"> VWAP</label>
-<input id="vwapColor" type="color" value="#45d6d0">
-</div>
-</div>
+    <div class="setting">
+      <div class="setting-head">
+        <label><input id="sma20On" type="checkbox"> SMA 20</label>
+        <input id="sma20Color" type="color" value="#d58cff">
+      </div>
+    </div>
 
-<div class="setting">
-<div class="setting-head">
-<label><input id="rsiOn" type="checkbox" checked> RSI (14)</label>
-<input id="rsiColor" type="color" value="#f4c95d">
-</div>
-</div>
+    <div class="setting">
+      <div class="setting-head">
+        <label><input id="sma50On" type="checkbox"> SMA 50</label>
+        <input id="sma50Color" type="color" value="#ff9d5c">
+      </div>
+    </div>
 
-<div class="setting">
-<div class="setting-head">
-<label><input id="macdOn" type="checkbox" checked> MACD (12, 26, 9)</label>
-<input id="macdColor" type="color" value="#61a9ff">
-</div>
-</div>
+    <div class="section-title">Volatilitet</div>
 
-<div class="setting">
-<div class="setting-head">
-<label for="upColor">Uppgångsfärg</label>
-<input id="upColor" type="color" value="#19c58b">
-</div>
-<div class="setting-head">
-<label for="downColor">Nedgångsfärg</label>
-<input id="downColor" type="color" value="#f06472">
-</div>
-<div class="setting-head">
-<label for="gridOn">Visa rutnät</label>
-<input id="gridOn" type="checkbox" checked>
-</div>
-</div>
+    <div class="setting">
+      <div class="setting-head">
+        <label><input id="bbOn" type="checkbox"> Bollinger Bands</label>
+        <input id="bbColor" type="color" value="#a78bfa">
+      </div>
+      <div class="small">Period 20 · Standardavvikelse 2</div>
+    </div>
 
-<div class="status">
-Indikatorerna kan aktiveras separat. RSI och MACD visas i egna paneler. VWAP beräknas på demonstrationsvolym och återställs inte per riktig börssession i denna prototyp. Alla värden bygger på simulerad data.
-</div>
-</aside>
+    <div class="section-title">Volym</div>
+
+    <div class="setting">
+      <div class="setting-head">
+        <label><input id="vwapOn" type="checkbox"> VWAP</label>
+        <input id="vwapColor" type="color" value="#45d6d0">
+      </div>
+    </div>
+
+    <div class="section-title">Momentum</div>
+
+    <div class="setting">
+      <div class="setting-head">
+        <label><input id="rsiOn" type="checkbox" checked> RSI (14)</label>
+        <input id="rsiColor" type="color" value="#f4c95d">
+      </div>
+    </div>
+
+    <div class="setting">
+      <div class="setting-head">
+        <label><input id="macdOn" type="checkbox" checked> MACD</label>
+        <input id="macdColor" type="color" value="#61a9ff">
+      </div>
+    </div>
+
+    <div class="section-title">Diagramutseende</div>
+
+    <div class="setting">
+      <div class="setting-head">
+        <label for="upColor">Uppgångsfärg</label>
+        <input id="upColor" type="color" value="#19c58b">
+      </div>
+      <div class="setting-head">
+        <label for="downColor">Nedgångsfärg</label>
+        <input id="downColor" type="color" value="#f06472">
+      </div>
+      <div class="setting-head">
+        <label for="gridOn">Visa rutnät</label>
+        <input id="gridOn" type="checkbox" checked>
+      </div>
+    </div>
+
+    <div class="status">
+      Indikatorerna kan aktiveras separat.
+      RSI och MACD visas i egna paneler.
+      VWAP använder simulerad volym.
+      Data är endast avsedd för demonstration.
+    </div>
+
+  </aside>
 </div>
 </main>
 
 <script>
-(() => {
+(function() {
+"use strict";
+
 const $ = id => document.getElementById(id);
 
+const priceElement = $("priceChart");
+const rsiElement = $("rsiChart");
+const macdElement = $("macdChart");
+
 if (!window.LightweightCharts) {
-$('priceChart').textContent = 'Diagrambiblioteket kunde inte laddas. Kontrollera internetanslutningen.';
-return;
+  priceElement.innerHTML =
+    '<div class="error">Diagrambiblioteket kunde inte laddas. Kontrollera internetanslutningen och ladda om sidan.</div>';
+  return;
 }
 
 const {
-createChart,
-CandlestickSeries,
-LineSeries,
-AreaSeries,
-HistogramSeries,
-ColorType,
-LineStyle
+  createChart,
+  CandlestickSeries,
+  LineSeries,
+  AreaSeries,
+  HistogramSeries,
+  ColorType,
+  LineStyle
 } = LightweightCharts;
 
-const common = {
-layout: {
-background: { type: ColorType.Solid, color: '#0d1a2a' },
-textColor: '#91a4b9'
-},
-grid: {
-vertLines: { color: '#1b2b3d' },
-horzLines: { color: '#1b2b3d' }
-},
-rightPriceScale: { borderColor: '#293b50' },
-timeScale: { borderColor: '#293b50', timeVisible: true },
-crosshair: { mode: 1 }
+const chartOptions = {
+  layout: {
+    background: {
+      type: ColorType.Solid,
+      color: "#0d1a2a"
+    },
+    textColor: "#91a4b9"
+  },
+  grid: {
+    vertLines: {color:"#1b2b3d"},
+    horzLines: {color:"#1b2b3d"}
+  },
+  rightPriceScale: {
+    borderColor:"#293b50"
+  },
+  timeScale: {
+    borderColor:"#293b50",
+    timeVisible:true,
+    secondsVisible:false
+  },
+  crosshair: {
+    mode:1
+  },
+  localization: {
+    locale:"sv-SE"
+  }
 };
 
-function makeChart(id, height) {
-return createChart($(id), {
-...common,
-width: $(id).clientWidth,
-height
-});
+function createNewChart(element,height) {
+  return createChart(element,{
+    ...chartOptions,
+    width:element.clientWidth,
+    height:height
+  });
 }
 
-const priceChart = makeChart('priceChart', 440);
-const rsiChart = makeChart('rsiChart', 150);
-const macdChart = makeChart('macdChart', 150);
+const priceChart = createNewChart(priceElement,440);
+const rsiChart = createNewChart(rsiElement,155);
+const macdChart = createNewChart(macdElement,155);
 
 let data = [];
-let baseSeries = null;
-let indicators = {};
+let mainSeries = null;
+let overlaySeries = [];
 let rsiSeries = null;
-let macdLine = null;
-let signalLine = null;
-let macdHist = null;
+let macdSeries = [];
+let currentRange = "1D";
 
-const now = Math.floor(Date.now() / 1000);
+function generateData(count,step) {
+  const result = [];
+  let price = 100;
+  const start = Math.floor(Date.now()/1000)-count*step;
 
-function makeData(n, step) {
-let p = 100;
-const out = [];
+  for(let i=0;i<count;i++) {
+    const open = price;
+    const movement =
+      Math.sin(i*0.17)*0.28 +
+      (Math.random()-0.48)*1.25;
 
-for (let i = n - 1; i >= 0; i--) {
-const time = now - i * step;
-const open = p;
+    price = Math.max(15,price+movement);
 
-p = Math.max(
-15,
-p + Math.sin(i * .17) * .28 + (Math.random() - .48) * 1.25
-);
+    const close = price;
 
-const close = p;
+    result.push({
+      time:start+i*step,
+      open:open,
+      high:Math.max(open,close)+Math.random()*0.8,
+      low:Math.min(open,close)-Math.random()*0.8,
+      close:close,
+      volume:500+Math.floor(Math.random()*4500)
+    });
+  }
 
-out.push({
-time,
-open,
-high: Math.max(open, close) + Math.random() * .8,
-low: Math.min(open, close) - Math.random() * .8,
-close,
-volume: 500 + Math.floor(Math.random() * 4500)
+  return result;
+}
+
+function calculateEMA(values,period) {
+  const multiplier = 2/(period+1);
+  let previous = values[0];
+
+  return values.map((value,index)=>{
+    if(index===0) {
+      previous=value;
+    } else {
+      previous=value*multiplier+previous*(1-multiplier);
+    }
+    return previous;
+  });
+}
+
+function calculateSMA(period) {
+  return data.map((item,index)=>{
+    if(index<period-1) return null;
+
+    let total=0;
+
+    for(let i=index-period+1;i<=index;i++) {
+      total+=data[i].close;
+    }
+
+    return total/period;
+  });
+}
+
+function calculateBollinger() {
+  const middle=calculateSMA(20);
+  const upper=[];
+  const lower=[];
+
+  data.forEach((item,index)=>{
+    if(index<19) {
+      upper.push(null);
+      lower.push(null);
+      return;
+    }
+
+    const values=data.slice(index-19,index+1)
+      .map(x=>x.close);
+
+    const mean=middle[index];
+
+    const variance=values.reduce(
+      (sum,value)=>sum+Math.pow(value-mean,2),0
+    )/20;
+
+    const deviation=Math.sqrt(variance);
+
+    upper.push(mean+2*deviation);
+    lower.push(mean-2*deviation);
+  });
+
+  return {middle,upper,lower};
+}
+
+function calculateVWAP() {
+  let totalVolume=0;
+  let totalValue=0;
+
+  return data.map(item=>{
+    const typical=(item.high+item.low+item.close)/3;
+
+    totalValue+=typical*item.volume;
+    totalVolume+=item.volume;
+
+    return totalValue/totalVolume;
+  });
+}
+
+function calculateRSI(period=14) {
+  const result=Array(data.length).fill(null);
+
+  if(data.length<=period) return result;
+
+  let gains=0;
+  let losses=0;
+
+  for(let i=1;i<=period;i++) {
+    const change=data[i].close-data[i-1].close;
+
+    if(change>0) gains+=change;
+    else losses-=change;
+  }
+
+  let averageGain=gains/period;
+  let averageLoss=losses/period;
+
+  result[period]=averageLoss===0
+    ? 100
+    : 100-100/(1+averageGain/averageLoss);
+
+  for(let i=period+1;i<data.length;i++) {
+    const change=data[i].close-data[i-1].close;
+
+    averageGain=(
+      averageGain*(period-1)+Math.max(change,0)
+    )/period;
+
+    averageLoss=(
+      averageLoss*(period-1)+Math.max(-change,0)
+    )/period;
+
+    result[i]=averageLoss===0
+      ? 100
+      : 100-100/(1+averageGain/averageLoss);
+  }
+
+  return result;
+}
+
+function calculateMACD() {
+  const closes=data.map(x=>x.close);
+
+  const fast=calculateEMA(closes,12);
+  const slow=calculateEMA(closes,26);
+
+  const macd=fast.map((value,index)=>value-slow[index]);
+  const signal=calculateEMA(macd,9);
+  const histogram=macd.map((value,index)=>value-signal[index]);
+
+  return {macd,signal,histogram};
+}
+
+function makeLinePoints(values) {
+  return values.map((value,index)=>{
+    if(value===null || !Number.isFinite(value)) return null;
+
+    return {
+      time:data[index].time,
+      value:value
+    };
+  }).filter(Boolean);
+}
+
+function removeMainSeries() {
+  overlaySeries.forEach(series=>{
+    priceChart.removeSeries(series);
+  });
+
+  overlaySeries=[];
+
+  if(mainSeries) {
+    priceChart.removeSeries(mainSeries);
+    mainSeries=null;
+  }
+}
+
+function addOverlay(values,color,width=2,style=LineStyle.Solid) {
+  const points=makeLinePoints(values);
+
+  if(!points.length) return;
+
+  const series=priceChart.addSeries(LineSeries,{
+    color:color,
+    lineWidth:width,
+    lineStyle:style,
+    priceLineVisible:false,
+    lastValueVisible:true
+  });
+
+  series.setData(points);
+  overlaySeries.push(series);
+}
+
+function refreshMainChart() {
+  removeMainSeries();
+
+  const type=$("chartType").value;
+  const up=$("upColor").value;
+  const down=$("downColor").value;
+
+  if(type==="candles") {
+    mainSeries=priceChart.addSeries(CandlestickSeries,{
+      upColor:up,
+      downColor:down,
+      borderVisible:false,
+      wickUpColor:up,
+      wickDownColor:down
+    });
+
+    mainSeries.setData(data);
+
+  } else if(type==="line") {
+    mainSeries=priceChart.addSeries(LineSeries,{
+      color:"#19c58b",
+      lineWidth:2
+    });
+
+    mainSeries.setData(data.map(x=>({
+      time:x.time,
+      value:x.close
+    })));
+
+  } else {
+    mainSeries=priceChart.addSeries(AreaSeries,{
+      lineColor:"#19c58b",
+      topColor:"rgba(25,197,139,0.28)",
+      bottomColor:"rgba(25,197,139,0)"
+    });
+
+    mainSeries.setData(data.map(x=>({
+      time:x.time,
+      value:x.close
+    })));
+  }
+
+  const closes=data.map(x=>x.close);
+
+  if($("ema20On").checked) {
+    addOverlay(
+      calculateEMA(closes,20),
+      $("ema20Color").value,
+      Number($("ema20Width").value)
+    );
+  }
+
+  if($("ema50On").checked) {
+    addOverlay(
+      calculateEMA(closes,50),
+      $("ema50Color").value,
+      Number($("ema50Width").value)
+    );
+  }
+
+  if($("sma20On").checked) {
+    addOverlay(calculateSMA(20),$("sma20Color").value);
+  }
+
+  if($("sma50On").checked) {
+    addOverlay(calculateSMA(50),$("sma50Color").value);
+  }
+
+  if($("bbOn").checked) {
+    const bands=calculateBollinger();
+
+    addOverlay(bands.upper,$("bbColor").value,1);
+    addOverlay(bands.lower,$("bbColor").value,1);
+    addOverlay(
+      bands.middle,
+      $("bbColor").value,
+      1,
+      LineStyle.Dotted
+    );
+  }
+
+  if($("vwapOn").checked) {
+    addOverlay(calculateVWAP(),$("vwapColor").value,2);
+  }
+
+  const latest=data[data.length-1];
+
+  $("priceLabel").textContent=
+    "Simulerat exempelpris: "+
+    latest.close.toFixed(2)+
+    " · Demonstrationsdata";
+
+  priceChart.timeScale().fitContent();
+}
+
+function refreshRSI() {
+  if(rsiSeries) {
+    rsiChart.removeSeries(rsiSeries);
+    rsiSeries=null;
+  }
+
+  if(!$("rsiOn").checked) return;
+
+  rsiSeries=rsiChart.addSeries(LineSeries,{
+    color:$("rsiColor").value,
+    lineWidth:2,
+    priceLineVisible:false
+  });
+
+  rsiSeries.setData(makeLinePoints(calculateRSI()));
+
+  rsiSeries.createPriceLine({
+    price:70,
+    color:"#f06472",
+    lineStyle:LineStyle.Dashed,
+    lineWidth:1,
+    title:"70"
+  });
+
+  rsiSeries.createPriceLine({
+    price:30,
+    color:"#19c58b",
+    lineStyle:LineStyle.Dashed,
+    lineWidth:1,
+    title:"30"
+  });
+
+  rsiChart.priceScale("right").applyOptions({
+    autoScale:false,
+    scaleMargins:{top:0.1,bottom:0.1}
+  });
+
+  rsiChart.timeScale().fitContent();
+}
+
+function refreshMACD() {
+  macdSeries.forEach(series=>{
+    macdChart.removeSeries(series);
+  });
+
+  macdSeries=[];
+
+  if(!$("macdOn").checked) return;
+
+  const result=calculateMACD();
+
+  const histogram=macdChart.addSeries(HistogramSeries,{
+    priceLineVisible:false,
+    lastValueVisible:false
+  });
+
+  histogram.setData(
+    result.histogram.map((value,index)=>({
+      time:data[index].time,
+      value:value,
+      color:value>=0?"#19c58b":"#f06472"
+    }))
+  );
+
+  const macdLine=macdChart.addSeries(LineSeries,{
+    color:$("macdColor").value,
+    lineWidth:2,
+    priceLineVisible:false
+  });
+
+  macdLine.setData(makeLinePoints(result.macd));
+
+  const signalLine=macdChart.addSeries(LineSeries,{
+    color:"#f4c95d",
+    lineWidth:1,
+    priceLineVisible:false
+  });
+
+  signalLine.setData(makeLinePoints(result.signal));
+
+  macdSeries.push(histogram,macdLine,signalLine);
+
+  macdChart.timeScale().fitContent();
+}
+
+function refreshAll() {
+  refreshMainChart();
+  refreshRSI();
+  refreshMACD();
+}
+
+function setRange(range) {
+  currentRange=range;
+
+  const settings={
+    "1D":[96,900],
+    "1W":[140,3600],
+    "1M":[180,14400],
+    "3M":[180,43200],
+    "1Y":[260,86400]
+  };
+
+  const values=settings[range];
+
+  data=generateData(values[0],values[1]);
+
+  refreshAll();
+
+  document.querySelectorAll("[data-range]").forEach(button=>{
+    button.classList.toggle(
+      "active",
+      button.dataset.range===range
+    );
+  });
+}
+
+document.querySelectorAll("[data-range]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    setRange(button.dataset.range);
+  });
 });
-}
 
-return out;
-}
-
-function ema(values, period) {
-const k = 2 / (period + 1);
-let v = values[0];
-
-return values.map((x, i) => {
-v = i === 0 ? x : x * k + v * (1 - k);
-return v;
-});
-}
-
-function lineData(values) {
-return values.map((value, i) => ({
-time: data[i].time,
-value
-}));
-}
-
-function sma(period) {
-return data.map((d, i) => {
-const a = data.slice(Math.max(0, i - period + 1), i + 1).map(x => x.close);
-return a.length < period ? null : a.reduce((x, y) => x + y, 0) / period;
-});
-}
-
-function calcRsi(period = 14) {
-let gains = 0;
-let losses = 0;
-const out = Array(data.length).fill(null);
-
-for (let i = 1; i <= period && i < data.length; i++) {
-const ch = data[i].close - data[i - 1].close;
-if (ch >= 0) gains += ch;
-else losses -= ch;
-}
-
-let ag = gains / period;
-let al = losses / period;
-
-if (data.length > period) {
-out[period] = al === 0 ? 100 : 100 - 100 / (1 + ag / al);
-}
-
-for (let i = period + 1; i < data.length; i++) {
-const ch = data[i].close - data[i - 1].close;
-ag = (ag * (period - 1) + Math.max(ch, 0)) / period;
-al = (al * (period - 1) + Math.max(-ch, 0)) / period;
-out[i] = al === 0 ? 100 : 100 - 100 / (1 + ag / al);
-}
-
-return out;
-}
-
-function macdCalc() {
-const closes = data.map(d => d.close);
-const e12 = ema(closes, 12);
-const e26 = ema(closes, 26);
-const m = closes.map((_, i) => e12[i] - e26[i]);
-const sig = ema(m, 9);
-
-return {
-m,
-sig,
-h: m.map((v, i) => v - sig[i])
-};
-}
-
-function removeMain() {
-Object.values(indicators).forEach(s => {
-if (s) priceChart.removeSeries(s);
-});
-
-indicators = {};
-
-if (baseSeries) {
-priceChart.removeSeries(baseSeries);
-baseSeries = null;
-}
-}
-
-function addLine(key, values, color, width = 2, style = LineStyle.Solid) {
-const points = values
-.map((v, i) => v === null ? null : { time: data[i].time, value: v })
-.filter(Boolean);
-
-if (!points.length) return null;
-
-const s = priceChart.addSeries(LineSeries, {
-color,
-lineWidth: width,
-lineStyle: style,
-priceLineVisible: false,
-lastValueVisible: true
-});
-
-s.setData(points);
-indicators[key] = s;
-return s;
-}
-
-function refreshMain() {
-removeMain();
-
-const type = $('chartType').value;
-const up = $('upColor').value;
-const down = $('downColor').value;
-
-if (type === 'candles') {
-baseSeries = priceChart.addSeries(CandlestickSeries, {
-upColor: up,
-downColor: down,
-borderVisible: false,
-wickUpColor: up,
-wickDownColor: down
-});
-
-baseSeries.setData(data);
-}
-else if (type === 'line') {
-baseSeries = priceChart.addSeries(LineSeries, {
-color: '#19c58b',
-lineWidth: 2
-});
-
-baseSeries.setData(data.map(d => ({
-time: d.time,
-value: d.close
-})));
-}
-else {
-baseSeries = priceChart.addSeries(AreaSeries, {
-lineColor: '#19c58b',
-topColor: 'rgba(25,197,139,.28)',
-bottomColor: 'rgba(25,197,139,0)'
-});
-
-baseSeries.setData(data.map(d => ({
-time: d.time,
-value: d.close
-})));
-}
-
-if ($('ema20On').checked) {
-addLine('ema20', ema(data.map(d => d.close), 20), $('ema20Color').value, Number($('ema20Width').value));
-}
-
-if ($('ema50On').checked) {
-addLine('ema50', ema(data.map(d => d.close), 50), $('ema50Color').value, Number($('ema50Width').value));
-}
-
-if ($('sma20On').checked) {
-addLine('sma20', sma(20), $('sma20Color').value);
-}
-
-if ($('sma50On').checked) {
-addLine('sma50', sma(50), $('sma50Color').value);
-}
-
-if ($('bbOn').checked) {
-const mid = sma(20);
-const upper = [];
-const lower = [];
-
-data.forEach((d, i) => {
-if (mid[i] === null) {
-upper.push(null);
-lower.push(null);
-return;
-}
-
-const vals = data.slice(i - 19, i + 1).map(x => x.close);
-const mean = mid[i];
-const sd = Math.sqrt(
-vals.reduce((a, x) => a + (x - mean) ** 2, 0) / 20
-);
-
-upper.push(mean + 2 * sd);
-lower.push(mean - 2 * sd);
-});
-
-addLine('bbUpper', upper, $('bbColor').value, 1);
-addLine('bbLower', lower, $('bbColor').value, 1);
-addLine('bbMid', mid, $('bbColor').value, 1, LineStyle.Dotted);
-}
-
-if ($('vwapOn').checked) {
-let pv = 0;
-let vol = 0;
-
-const v = data.map(d => {
-const typical = (d.high + d.low + d.close) / 3;
-pv += typical * d.volume;
-vol += d.volume;
-return pv / vol;
-});
-
-addLine('vwap', v, $('vwapColor').value, 2);
-}
-
-$('priceLabel').textContent =
-'Simulerat exempelpris: ' +
-data[data.length - 1].close.toFixed(2) +
-' · demonstrationsdata';
-
-priceChart.timeScale().fitContent();
-}
-
-function refreshRsi() {
-if (rsiSeries) {
-rsiChart.removeSeries(rsiSeries);
-rsiSeries = null;
-}
-
-if (!$('rsiOn').checked) return;
-
-rsiSeries = rsiChart.addSeries(LineSeries, {
-color: $('rsiColor').value,
-lineWidth: 2,
-priceLineVisible: false,
-lastValueVisible: true
-});
-
-rsiSeries.setData(lineData(calcRsi()).filter((_, i) => i >= 14));
-
-rsiSeries.createPriceLine({
-price: 70,
-color: '#f06472',
-lineStyle: LineStyle.Dashed,
-lineWidth: 1,
-axisLabelVisible: true,
-title: '70'
-});
-
-rsiSeries.createPriceLine({
-price: 30,
-color: '#19c58b',
-lineStyle: LineStyle.Dashed,
-lineWidth: 1,
-axisLabelVisible: true,
-title: '30'
-});
-
-rsiChart.priceScale('right').applyOptions({
-scaleMargins: { top: .1, bottom: .1 }
-});
-
-rsiChart.timeScale().fitContent();
-}
-
-function refreshMacd() {
-[macdLine, signalLine, macdHist].forEach(s => {
-if (s) macdChart.removeSeries(s);
-});
-
-macdLine = signalLine = macdHist = null;
-
-if (!$('macdOn').checked) return;
-
-const m = macdCalc();
-
-macdHist = macdChart.addSeries(HistogramSeries, {
-priceLineVisible: false,
-lastValueVisible: false
-});
-
-macdHist.setData(m.h.map((v, i) => ({
-time: data[i].time,
-value: v,
-color: v >= 0 ? '#19c58b' : '#f06472'
-})));
-
-macdLine = macdChart.addSeries(LineSeries, {
-color: $('macdColor').value,
-lineWidth: 2,
-priceLineVisible: false
-});
-
-macdLine.setData(lineData(m.m));
-
-signalLine = macdChart.addSeries(LineSeries, {
-color: '#f4c95d',
-lineWidth: 1,
-priceLineVisible: false
-});
-
-signalLine.setData(lineData(m.sig));
-macdChart.timeScale().fitContent();
-}
-
-function refresh() {
-refreshMain();
-refreshRsi();
-refreshMacd();
-}
-
-function range(r) {
-const ranges = {
-'1D': [96, 900],
-'1W': [140, 3600],
-'1M': [180, 14400],
-'3M': [180, 43200],
-'1Y': [260, 86400]
-};
-
-data = makeData(...ranges[r]);
-refresh();
-
-document.querySelectorAll('[data-range]').forEach(b => {
-b.classList.toggle('active', b.dataset.range === r);
-});
-}
-
-document.querySelectorAll('[data-range]').forEach(b => {
-b.addEventListener('click', () => range(b.dataset.range));
-});
-
-$('chartType').addEventListener('change', refresh);
+$("chartType").addEventListener("change",refreshMainChart);
 
 [
-'ema20On','ema50On','sma20On','sma50On',
-'bbOn','vwapOn','ema20Color','ema50Color',
-'sma20Color','sma50Color','bbColor','vwapColor',
-'ema20Width','ema50Width','upColor','downColor'
-].forEach(id => $(id).addEventListener('change', refresh));
-
-['rsiOn','rsiColor'].forEach(id => {
-$(id).addEventListener('change', refreshRsi);
+  "ema20On","ema50On",
+  "sma20On","sma50On",
+  "bbOn","vwapOn",
+  "ema20Color","ema50Color",
+  "sma20Color","sma50Color",
+  "bbColor","vwapColor",
+  "ema20Width","ema50Width",
+  "upColor","downColor"
+].forEach(id=>{
+  $(id).addEventListener("change",refreshMainChart);
 });
 
-['macdOn','macdColor'].forEach(id => {
-$(id).addEventListener('change', refreshMacd);
+["rsiOn","rsiColor"].forEach(id=>{
+  $(id).addEventListener("change",refreshRSI);
 });
 
-['ema20Width','ema50Width'].forEach(id => {
-$(id).addEventListener('input', e => {
-$(id + 'Value').textContent = e.target.value + ' px';
-});
+["macdOn","macdColor"].forEach(id=>{
+  $(id).addEventListener("change",refreshMACD);
 });
 
-$('gridOn').addEventListener('change', e => {
-const c = e.target.checked ? '#1b2b3d' : '#0d1a2a';
+["ema20Width","ema50Width"].forEach(id=>{
+  $(id).addEventListener("input",()=>{
+    $(id+"Value").textContent=$(id).value+" px";
+    refreshMainChart();
+  });
+});
 
-[priceChart, rsiChart, macdChart].forEach(ch => {
-ch.applyOptions({
-grid: {
-vertLines: { color: c },
-horzLines: { color: c }
+$("gridOn").addEventListener("change",()=>{
+  const color=$("gridOn").checked?"#1b2b3d":"#0d1a2a";
+
+  [priceChart,rsiChart,macdChart].forEach(chart=>{
+    chart.applyOptions({
+      grid:{
+        vertLines:{color:color},
+        horzLines:{color:color}
+      }
+    });
+  });
+});
+
+function resizeCharts() {
+  [
+    [priceElement,priceChart],
+    [rsiElement,rsiChart],
+    [macdElement,macdChart]
+  ].forEach(([element,chart])=>{
+    if(element.clientWidth>0) {
+      chart.applyOptions({
+        width:element.clientWidth
+      });
+    }
+  });
 }
-});
-});
-});
 
-function resize() {
-[['priceChart', priceChart], ['rsiChart', rsiChart], ['macdChart', macdChart]].forEach(([id, ch]) => {
-const el = $(id);
-ch.applyOptions({ width: el.clientWidth });
-});
+if("ResizeObserver" in window) {
+  const observer=new ResizeObserver(resizeCharts);
+
+  observer.observe(priceElement);
+  observer.observe(rsiElement);
+  observer.observe(macdElement);
+} else {
+  window.addEventListener("resize",resizeCharts);
 }
 
-if ('ResizeObserver' in window) {
-const ro = new ResizeObserver(resize);
+try {
+  setRange("1D");
+  resizeCharts();
+} catch(error) {
+  console.error("Chart Studio error:",error);
 
-['priceChart','rsiChart','macdChart'].forEach(id => {
-ro.observe($(id));
-});
-}
-else {
-window.addEventListener('resize', resize);
+  priceElement.innerHTML=
+    '<div class="error">Ett fel uppstod när diagrammet skulle startas. Öppna utvecklarkonsolen för att se felmeddelandet.</div>';
 }
 
-range('1D');
 })();
 </script>
+
 </body>
 </html>
